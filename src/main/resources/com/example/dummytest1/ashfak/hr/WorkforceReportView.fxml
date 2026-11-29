@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="580.0" prefWidth="880.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.dummytest1.ashfak.hr.WorkforceReportController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Workforce Reports" HBox.hgrow="ALWAYS">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Report Type:" />
+                <ComboBox fx:id="cmbReportType" prefWidth="170.0" />
+                <Label text="Department:" />
+                <ComboBox fx:id="cmbDept" prefWidth="150.0" />
+                <CheckBox fx:id="chkIncludeInactive" text="Include Inactive" />
+                <Button mnemonicParsing="false" onAction="#handleGenerate" text="Generate Report" />
+                <Button mnemonicParsing="false" onAction="#handleRefresh" text="Refresh" />
+            </children>
+        </HBox>
+
+        <TextArea fx:id="txtSummary" editable="false" prefHeight="140.0" wrapText="true"
+                  promptText="Select a report type and click Generate Report..." />
+
+        <Label text="Saved Report History:">
+            <font><Font name="System Bold" size="13.0" /></font>
+        </Label>
+
+        <TableView fx:id="tblReports" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colReportId" text="Report ID" prefWidth="90" />
+                <TableColumn fx:id="colType" text="Report Type" prefWidth="140" />
+                <TableColumn fx:id="colDept" text="Department" prefWidth="110" />
+                <TableColumn fx:id="colDate" text="Generated Date" prefWidth="110" />
+                <TableColumn fx:id="colBy" text="By" prefWidth="75" />
+                <TableColumn fx:id="colSummary" text="Summary" prefWidth="310" />
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblCount" text="Total Reports: 0" />
+    </children>
+</VBox>

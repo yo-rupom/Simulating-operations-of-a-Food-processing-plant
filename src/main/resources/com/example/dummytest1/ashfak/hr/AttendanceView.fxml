@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="540.0" prefWidth="900.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.dummytest1.ashfak.hr.AttendanceController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Attendance Records" HBox.hgrow="ALWAYS">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Employee ID:" />
+                <TextField fx:id="txtEmpId" promptText="e.g. 100004" prefWidth="100" />
+                <Label text="Department:" />
+                <ComboBox fx:id="cmbDept" promptText="All" prefWidth="130" />
+                <Label text="Status:" />
+                <ComboBox fx:id="cmbStatus" promptText="All" prefWidth="100" />
+                <Button mnemonicParsing="false" onAction="#handleFilter" text="Filter" />
+                <Button mnemonicParsing="false" onAction="#handleAddRecord" text="Add Record" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblAttendance" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colRecId" text="Record ID" prefWidth="90" />
+                <TableColumn fx:id="colEmpId" text="Emp ID" prefWidth="70" />
+                <TableColumn fx:id="colName" text="Name" prefWidth="130" />
+                <TableColumn fx:id="colDept" text="Department" prefWidth="100" />
+                <TableColumn fx:id="colDate" text="Date" prefWidth="90" />
+                <TableColumn fx:id="colShift" text="Shift" prefWidth="80" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="80" />
+                <TableColumn fx:id="colIn" text="Check In" prefWidth="75" />
+                <TableColumn fx:id="colOut" text="Check Out" prefWidth="80" />
+                <TableColumn fx:id="colHours" text="Hours" prefWidth="60" />
+                <TableColumn fx:id="colOT" text="OT" prefWidth="50" />
+                <TableColumn fx:id="colRemarks" text="Remarks" prefWidth="150" />
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblCount" text="Total Records: 0" />
+    </children>
+</VBox>

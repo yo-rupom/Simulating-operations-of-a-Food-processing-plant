@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="980.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.dummytest1.ashfak.supplychain.IssueMaterialsController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label maxWidth="1.7976931348623157E308" text="Issue Required Materials to Production Batch (FEFO)" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Select a Batch Awaiting Materials:" />
+                <Button mnemonicParsing="false" onAction="#handleLoadRequirement" text="Load Requirement &amp; Allocate Lots" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblBatches" prefHeight="130.0">
+            <columns>
+                <TableColumn fx:id="colBatchId" prefWidth="120.0" text="Batch ID" />
+                <TableColumn fx:id="colProduct" prefWidth="220.0" text="Product" />
+                <TableColumn fx:id="colPlannedQty" prefWidth="110.0" text="Planned Qty" />
+                <TableColumn fx:id="colStartDate" prefWidth="115.0" text="Planned Start" />
+                <TableColumn fx:id="colSupervisor" prefWidth="160.0" text="Supervisor" />
+                <TableColumn fx:id="colBatchStatus" prefWidth="160.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <Label text="Material Requirements (Excluding Quarantined &amp; Expired Stock):" />
+        <TableView fx:id="tblRequirements" prefHeight="145.0">
+            <columns>
+                <TableColumn fx:id="colReqMat" prefWidth="180.0" text="Material" />
+                <TableColumn fx:id="colReqNeeded" prefWidth="105.0" text="Required" />
+                <TableColumn fx:id="colReqIssued" prefWidth="105.0" text="Already Issued" />
+                <TableColumn fx:id="colReqToIssue" prefWidth="100.0" text="To Issue" />
+                <TableColumn fx:id="colReqAvail" prefWidth="100.0" text="Available" />
+                <TableColumn fx:id="colReqShort" prefWidth="100.0" text="Shortfall" />
+                <TableColumn fx:id="colReqStatus" prefWidth="115.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Label text="If Shortfall Exists:" />
+                <RadioButton fx:id="rbPartial" mnemonicParsing="false" selected="true" text="Issue Available (Partial)">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="tgShortage" />
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbHold" mnemonicParsing="false" text="Hold Batch" toggleGroup="$tgShortage" />
+                <RadioButton fx:id="rbRaisePo" mnemonicParsing="false" text="Raise Purchase Order" toggleGroup="$tgShortage" />
+                <Button mnemonicParsing="false" onAction="#handleShortageProceed" text="Proceed Shortage Option" />
+            </children>
+        </HBox>
+
+        <Label text="FEFO Lot Allocation Preview:" />
+        <TableView fx:id="tblAllocations" prefHeight="135.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colAllocMat" prefWidth="230.0" text="Material" />
+                <TableColumn fx:id="colAllocLot" prefWidth="180.0" text="Lot No." />
+                <TableColumn fx:id="colAllocQty" prefWidth="150.0" text="Quantity Allocated" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Receiver:" />
+                <ComboBox fx:id="cmbReceiver" prefWidth="200.0" />
+                <Label text="Notes:" />
+                <TextField fx:id="txtNotes" prefWidth="210.0" promptText="Optional handover notes" />
+                <CheckBox fx:id="chkHandedOver" mnemonicParsing="false" text="Materials physically handed over" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleIssueMaterials" text="Issue Materials" />
+                <Button mnemonicParsing="false" onAction="#handleExportSlip" text="Export Issue Slip" />
+            </children>
+        </HBox>
+        <Label fx:id="lblMessage" textFill="#b91c1c" wrapText="true" />
+    </children>
+</VBox>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="660.0" prefWidth="920.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.dummytest1.ashfak.supplychain.CreatePurchaseOrderController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label maxWidth="1.7976931348623157E308" text="Create Purchase Order" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back" />
+            </children>
+        </HBox>
+
+        <GridPane hgap="12.0" vgap="8.0">
+            <children>
+                <Label text="PO Number:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtPoNumber" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Order Date:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <DatePicker fx:id="dpOrderDate" disable="true" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text="Supplier (Active):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cmbSupplier" onAction="#handleSupplierSelected" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Expected Delivery:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpExpectedDelivery" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label text="Payment Terms:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtPaymentTerms" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Notes (max 200 chars):" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="txtNotes" prefWidth="260.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            </children>
+        </GridPane>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Material:" />
+                <ComboBox fx:id="cmbMaterial" onAction="#handleMaterialSelected" prefWidth="210.0" />
+                <Label text="Qty:" />
+                <TextField fx:id="txtQuantity" prefWidth="85.0" promptText="e.g. 100" />
+                <Label text="Unit Price (BDT):" />
+                <TextField fx:id="txtUnitPrice" prefWidth="95.0" promptText="e.g. 120" />
+                <Button mnemonicParsing="false" onAction="#handleAddLine" text="Add Item" />
+                <Button mnemonicParsing="false" onAction="#handleRemoveLine" text="Remove Selected" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblLines" prefHeight="230.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colMaterial" prefWidth="220.0" text="Material" />
+                <TableColumn fx:id="colUnit" prefWidth="80.0" text="Unit" />
+                <TableColumn fx:id="colQuantity" prefWidth="120.0" text="Quantity" />
+                <TableColumn fx:id="colUnitPrice" prefWidth="140.0" text="Unit Price (BDT)" />
+                <TableColumn fx:id="colLineTotal" prefWidth="160.0" text="Line Total (BDT)" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="24.0">
+            <children>
+                <Label fx:id="lblSubtotal" text="Subtotal: BDT 0.00" />
+                <Label fx:id="lblVat" text="VAT (5%): BDT 0.00" />
+                <Label fx:id="lblGrandTotal" text="Grand Total: BDT 0.00">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleSubmitOrder" text="Submit Order" />
+                <Button mnemonicParsing="false" onAction="#handleExportPo" text="Export PO to File" />
+                <Button mnemonicParsing="false" onAction="#handleResetForm" text="Create Another" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblMessage" textFill="#b91c1c" wrapText="true" />
+    </children>
+</VBox>

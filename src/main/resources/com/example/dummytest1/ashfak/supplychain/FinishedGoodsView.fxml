@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="980.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.dummytest1.ashfak.supplychain.FinishedGoodsController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label maxWidth="1.7976931348623157E308" text="Finished Goods Warehouse Management" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back" />
+            </children>
+        </HBox>
+
+        <Label text="1. Awaiting Warehouse Entry (QC Approved Batches):" />
+        <TableView fx:id="tblAwaiting" onMouseClicked="#handleSelectAwaiting" prefHeight="130.0">
+            <columns>
+                <TableColumn fx:id="colAwBatchId" prefWidth="130.0" text="Batch ID" />
+                <TableColumn fx:id="colAwProduct" prefWidth="240.0" text="Product" />
+                <TableColumn fx:id="colAwQty" prefWidth="120.0" text="Approved Output" />
+                <TableColumn fx:id="colAwMfgDate" prefWidth="130.0" text="Mfg Date" />
+                <TableColumn fx:id="colAwStatus" prefWidth="140.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Qty Received:" />
+                <TextField fx:id="txtQtyReceived" prefWidth="85.0" />
+                <Label text="Location:" />
+                <ComboBox fx:id="cmbWarehouse" prefWidth="210.0" />
+                <Label text="Storage Type:" />
+                <RadioButton fx:id="rbAmbient" mnemonicParsing="false" selected="true" text="Ambient">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="tgStorage" />
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbChilled" mnemonicParsing="false" text="Chilled" toggleGroup="$tgStorage" />
+                <RadioButton fx:id="rbFrozen" mnemonicParsing="false" text="Frozen" toggleGroup="$tgStorage" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Remarks:" />
+                <TextField fx:id="txtRemarks" prefWidth="350.0" promptText="Required if qty &lt; approved output" />
+                <Button mnemonicParsing="false" onAction="#handleAddToStock" text="Add to Warehouse Stock" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Label text="2. Current Finished-Goods Stock:" />
+                <ComboBox fx:id="cmbProductFilter" onAction="#handleFilterStock" prefWidth="210.0" />
+                <CheckBox fx:id="chkExpiringSoon" mnemonicParsing="false" onAction="#handleFilterStock" text="Expiring within 30 days" />
+                <Label fx:id="lblStockSummary" textFill="#047857" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblStock" prefHeight="190.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colFgId" prefWidth="90.0" text="Stock ID" />
+                <TableColumn fx:id="colFgBatch" prefWidth="115.0" text="Batch ID" />
+                <TableColumn fx:id="colFgProduct" prefWidth="190.0" text="Product" />
+                <TableColumn fx:id="colFgQty" prefWidth="80.0" text="Qty" />
+                <TableColumn fx:id="colFgMfg" prefWidth="100.0" text="Mfg Date" />
+                <TableColumn fx:id="colFgExpiry" prefWidth="100.0" text="Expiry Date" />
+                <TableColumn fx:id="colFgLocation" prefWidth="115.0" text="Location" />
+                <TableColumn fx:id="colFgStorage" prefWidth="95.0" text="Storage" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Adjust Selected Stock — Deduct Qty:" />
+                <TextField fx:id="txtAdjustQty" prefWidth="85.0" />
+                <Label text="Reason:" />
+                <ComboBox fx:id="cmbAdjustReason" prefWidth="140.0" />
+                <Button mnemonicParsing="false" onAction="#handleAdjustStock" text="Adjust Stock" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblMessage" textFill="#b91c1c" wrapText="true" />
+    </children>
+</VBox>

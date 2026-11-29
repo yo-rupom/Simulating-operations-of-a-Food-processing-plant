@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="520.0" prefWidth="780.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.dummytest1.ashfak.hr.DepartmentController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Department Overview" HBox.hgrow="ALWAYS">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblDepts" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="Dept ID" prefWidth="80" />
+                <TableColumn fx:id="colName" text="Department Name" prefWidth="160" />
+                <TableColumn fx:id="colCapacity" text="Capacity" prefWidth="80" />
+                <TableColumn fx:id="colMinMorning" text="Min Morning" prefWidth="100" />
+                <TableColumn fx:id="colMinEvening" text="Min Evening" prefWidth="100" />
+                <TableColumn fx:id="colMinNight" text="Min Night" prefWidth="90" />
+                <TableColumn fx:id="colHeadId" text="Head ID" prefWidth="80" />
+                <TableColumn fx:id="colDesig" text="Allowed Designations" prefWidth="230" />
+            </columns>
+        </TableView>
+
+        <HBox spacing="10.0">
+            <children>
+                <Label fx:id="lblCount" text="Total Departments: 0" />
+                <Label fx:id="lblTotalCap" text="  Total Capacity: 0" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
