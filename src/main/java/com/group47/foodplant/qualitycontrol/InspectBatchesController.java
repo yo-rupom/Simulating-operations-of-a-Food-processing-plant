@@ -1,5 +1,4 @@
 package com.group47.foodplant.qualitycontrol;
-
 import com.group47.foodplant.auth.SessionData;
 import com.group47.foodplant.model.Batch;
 import com.group47.foodplant.model.BatchInspection;
@@ -16,18 +15,11 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
-/**
- * InspectBatchesController implements User-2 Goal-3:
- * Physical inspection of production batches with sampling plan and defect count.
- */
 public class InspectBatchesController {
-
     @FXML
     private TableView<Batch> tblBatches;
     @FXML
@@ -40,20 +32,16 @@ public class InspectBatchesController {
     private TableColumn<Batch, String> colSupervisor;
     @FXML
     private TableColumn<Batch, String> colStatus;
-
     @FXML
     private Label lblSelectedBatch;
-
     @FXML
     private RadioButton rbInProcess;
     @FXML
     private RadioButton rbFinalInspection;
-
     @FXML
     private ComboBox<String> cmbSamplingPlan;
     @FXML
     private TextField txtSampleSize;
-
     @FXML
     private CheckBox chkAppearance;
     @FXML
@@ -66,19 +54,15 @@ public class InspectBatchesController {
     private CheckBox chkLabel;
     @FXML
     private CheckBox chkForeignMatter;
-
     @FXML
     private TextField txtDefects;
     @FXML
     private Label lblVerdict;
     @FXML
     private PieChart chartDefects;
-
     @FXML
     private Label lblMessage;
-
     private ToggleGroup inspTypeGroup;
-
     @FXML
     public void initialize() {
         colBatchId.setCellValueFactory(new PropertyValueFactory<Batch, String>("batchId"));
@@ -86,39 +70,31 @@ public class InspectBatchesController {
         colActualQty.setCellValueFactory(new PropertyValueFactory<Batch, Integer>("actualQty"));
         colSupervisor.setCellValueFactory(new PropertyValueFactory<Batch, String>("supervisorId"));
         colStatus.setCellValueFactory(new PropertyValueFactory<Batch, String>("status"));
-
         inspTypeGroup = new ToggleGroup();
         rbInProcess.setToggleGroup(inspTypeGroup);
         rbFinalInspection.setToggleGroup(inspTypeGroup);
         rbFinalInspection.setSelected(true);
-
         cmbSamplingPlan.setItems(FXCollections.observableArrayList("5%", "10%", "Custom"));
         cmbSamplingPlan.setValue("10%");
-
         lblSelectedBatch.setText("Select a batch from the table and click 'Start Inspection'.");
         lblVerdict.setText("Verdict: Pending");
         lblMessage.setText("");
-
         loadBatches();
     }
-
     private void loadBatches() {
         ArrayList<Batch> all = FileHelper.readList("batches.bin");
         ObservableList<Batch> eligible = FXCollections.observableArrayList();
-
         for (int i = 0; i < all.size(); i++) {
             Batch b = all.get(i);
             if ("Running".equalsIgnoreCase(b.getStatus()) || "Awaiting QC".equalsIgnoreCase(b.getStatus())) {
                 eligible.add(b);
             }
         }
-
         tblBatches.setItems(eligible);
         if (eligible.isEmpty()) {
             lblMessage.setText("No batches currently available for inspection.");
         }
     }
-
     @FXML
     public void handleStartInspection(ActionEvent event) {
         Batch selected = tblBatches.getSelectionModel().getSelectedItem();
@@ -130,12 +106,9 @@ public class InspectBatchesController {
             alert.showAndWait();
             return;
         }
-
         lblSelectedBatch.setText("Inspecting Batch: " + selected.getBatchId() + " (" + selected.getProduct() + ") | Qty: " + selected.getActualQty() + " | Status: " + selected.getStatus());
-
         calculateSampleSize(selected);
     }
-
     @FXML
     public void handleSamplingPlanChange(ActionEvent event) {
         Batch selected = tblBatches.getSelectionModel().getSelectedItem();
@@ -143,7 +116,6 @@ public class InspectBatchesController {
             calculateSampleSize(selected);
         }
     }
-
     private void calculateSampleSize(Batch b) {
         String plan = cmbSamplingPlan.getValue();
         int size = 50;
@@ -154,7 +126,6 @@ public class InspectBatchesController {
         }
         txtSampleSize.setText(String.valueOf(size));
     }
-
     @FXML
     public void handleSubmitInspection(ActionEvent event) {
         Batch selected = tblBatches.getSelectionModel().getSelectedItem();
@@ -162,7 +133,6 @@ public class InspectBatchesController {
             lblMessage.setText("Error: Please select a batch first.");
             return;
         }
-
         int sampleSize = 0;
         int defects = 0;
         try {
@@ -180,27 +150,20 @@ public class InspectBatchesController {
             lblMessage.setText("Error: Sample size and defects must be valid integers.");
             return;
         }
-
-        // Defect rate %
         double defectRate = ((double) defects / sampleSize) * 100.0;
-        double acceptableLimit = 5.0; // 5% limit
+        double acceptableLimit = 5.0;
         String verdict = defectRate <= acceptableLimit ? "Within limit" : "Exceeds limit";
         lblVerdict.setText("Defect Rate: " + String.format("%.2f%%", defectRate) + " (" + verdict + ")");
-
-        // Update PieChart
         int goodSamples = sampleSize - defects;
         ObservableList<PieChart.Data> pieData = FXCollections.observableArrayList();
         pieData.add(new PieChart.Data("Good Units (" + goodSamples + ")", goodSamples));
         pieData.add(new PieChart.Data("Defects (" + defects + ")", defects));
         chartDefects.setData(pieData);
         chartDefects.setTitle("Sample Quality Distribution");
-
-        // Save inspection record to batch_inspections.bin
         String inspId = "BINSP-" + System.currentTimeMillis() % 10000;
         String type = rbFinalInspection.isSelected() ? "Final inspection" : "In-process inspection";
         String officerId = SessionData.getCurrentSession() != null ? SessionData.getCurrentSession().getUserId() : "100002";
         String timeStr = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
-
         StringBuilder chk = new StringBuilder();
         if (chkAppearance.isSelected()) chk.append("Appearance; ");
         if (chkColour.isSelected()) chk.append("Colour; ");
@@ -208,14 +171,10 @@ public class InspectBatchesController {
         if (chkSeal.isSelected()) chk.append("Seal; ");
         if (chkLabel.isSelected()) chk.append("Label; ");
         if (chkForeignMatter.isSelected()) chk.append("No foreign matter; ");
-
         BatchInspection bInsp = new BatchInspection(inspId, selected.getBatchId(), type, sampleSize, chk.toString(), defects, defectRate, verdict, officerId, timeStr);
-
         ArrayList<BatchInspection> inspections = FileHelper.readList("batch_inspections.bin");
         inspections.add(bInsp);
         FileHelper.writeList("batch_inspections.bin", inspections);
-
-        // Update batch status in batches.bin
         ArrayList<Batch> allBatches = FileHelper.readList("batches.bin");
         for (int i = 0; i < allBatches.size(); i++) {
             Batch b = allBatches.get(i);
@@ -229,11 +188,9 @@ public class InspectBatchesController {
             }
         }
         FileHelper.writeList("batches.bin", allBatches);
-
         lblMessage.setText("Inspection saved successfully! Batch status updated to Inspected - Pending Tests.");
         loadBatches();
     }
-
     @FXML
     public void handleBackToDashboard(ActionEvent event) {
         try {

@@ -1,5 +1,4 @@
 package com.group47.foodplant.plantmanager;
-
 import com.group47.foodplant.model.*;
 import com.group47.foodplant.util.FileHelper;
 import javafx.collections.FXCollections;
@@ -14,18 +13,11 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
-/**
- * PlantReportsController implements User-1 Goal-5:
- * Generating cross-functional reports, filtering exceptions, and saving report snapshots.
- */
 public class PlantReportsController {
-
     @FXML
     private ComboBox<String> cmbReportType;
     @FXML
@@ -34,7 +26,6 @@ public class PlantReportsController {
     private ComboBox<String> cmbToMonth;
     @FXML
     private CheckBox chkExceptionsOnly;
-
     @FXML
     private TableView<ReportRow> tblReport;
     @FXML
@@ -45,14 +36,12 @@ public class PlantReportsController {
     private TableColumn<ReportRow, String> colQuantity;
     @FXML
     private TableColumn<ReportRow, String> colStatus;
-
     @FXML
     private PieChart chartReport;
     @FXML
     private TextField txtSnapshotTitle;
     @FXML
     private Label lblReportStatus;
-
     @FXML
     private TableView<PlantReport> tblSavedSnapshots;
     @FXML
@@ -63,48 +52,36 @@ public class PlantReportsController {
     private TableColumn<PlantReport, String> colSnapPeriod;
     @FXML
     private TableColumn<PlantReport, String> colSnapDate;
-
     private ObservableList<ReportRow> allRows;
-
     @FXML
     public void initialize() {
         colIdentifier.setCellValueFactory(new PropertyValueFactory<ReportRow, String>("identifier"));
         colCategory.setCellValueFactory(new PropertyValueFactory<ReportRow, String>("category"));
         colQuantity.setCellValueFactory(new PropertyValueFactory<ReportRow, String>("quantityOrMetric"));
         colStatus.setCellValueFactory(new PropertyValueFactory<ReportRow, String>("statusOrRemark"));
-
         colSnapTitle.setCellValueFactory(new PropertyValueFactory<PlantReport, String>("title"));
         colSnapType.setCellValueFactory(new PropertyValueFactory<PlantReport, String>("type"));
         colSnapPeriod.setCellValueFactory(new PropertyValueFactory<PlantReport, String>("period"));
         colSnapDate.setCellValueFactory(new PropertyValueFactory<PlantReport, String>("generatedAt"));
-
         cmbReportType.setItems(FXCollections.observableArrayList("Production", "Inventory", "Quality", "Maintenance", "Safety"));
         cmbReportType.setValue("Production");
-
         cmbFromMonth.setItems(FXCollections.observableArrayList("October 2026", "November 2026", "December 2026"));
         cmbFromMonth.setValue("November 2026");
-
         cmbToMonth.setItems(FXCollections.observableArrayList("November 2026", "December 2026"));
         cmbToMonth.setValue("November 2026");
-
         lblReportStatus.setText("Choose parameters and click 'Generate Report'.");
-
         loadSavedSnapshots();
         generateReportData();
     }
-
     @FXML
     public void handleGenerateReport(ActionEvent event) {
         generateReportData();
     }
-
     private void generateReportData() {
         String type = cmbReportType.getValue();
         if (type == null) return;
-
         allRows = FXCollections.observableArrayList();
         ObservableList<PieChart.Data> chartData = FXCollections.observableArrayList();
-
         if ("Production".equalsIgnoreCase(type)) {
             ArrayList<Batch> batches = FileHelper.readList("batches.bin");
             int pass = 0, fail = 0, running = 0;
@@ -119,7 +96,6 @@ public class PlantReportsController {
             chartData.add(new PieChart.Data("Rejected/Failed (" + fail + ")", fail));
             chartData.add(new PieChart.Data("In-Progress (" + running + ")", running));
             chartReport.setTitle("Batches by Quality Status");
-
         } else if ("Inventory".equalsIgnoreCase(type)) {
             ArrayList<Material> materials = FileHelper.readList("materials.bin");
             int low = 0, normal = 0;
@@ -132,7 +108,6 @@ public class PlantReportsController {
             chartData.add(new PieChart.Data("Sufficient (" + normal + ")", normal));
             chartData.add(new PieChart.Data("Low Stock (" + low + ")", low));
             chartReport.setTitle("Materials Inventory Status");
-
         } else if ("Quality".equalsIgnoreCase(type)) {
             ArrayList<BatchQCDecision> qc = FileHelper.readList("qc_records.bin");
             int app = 0, rej = 0;
@@ -145,7 +120,6 @@ public class PlantReportsController {
             chartData.add(new PieChart.Data("Approved (" + app + ")", app));
             chartData.add(new PieChart.Data("Rejected (" + rej + ")", rej));
             chartReport.setTitle("Quality Inspection Decisions");
-
         } else if ("Maintenance".equalsIgnoreCase(type)) {
             ArrayList<Machine> machines = FileHelper.readList("machines.bin");
             int avail = 0, issues = 0;
@@ -158,7 +132,6 @@ public class PlantReportsController {
             chartData.add(new PieChart.Data("Operational (" + avail + ")", avail));
             chartData.add(new PieChart.Data("Faulty/Maintenance (" + issues + ")", issues));
             chartReport.setTitle("Machinery Health Status");
-
         } else if ("Safety".equalsIgnoreCase(type)) {
             ArrayList<Incident> incidents = FileHelper.readList("incidents.bin");
             int crit = 0, normal = 0;
@@ -172,17 +145,14 @@ public class PlantReportsController {
             chartData.add(new PieChart.Data("Normal/Medium (" + normal + ")", normal));
             chartReport.setTitle("Incident Severity Breakdown");
         }
-
         applyExceptionsFilter();
         chartReport.setData(chartData);
         lblReportStatus.setText("Report generated for " + type + " (" + allRows.size() + " total records).");
     }
-
     @FXML
     public void handleToggleExceptions(ActionEvent event) {
         applyExceptionsFilter();
     }
-
     private void applyExceptionsFilter() {
         if (allRows == null) return;
         if (chkExceptionsOnly.isSelected()) {
@@ -202,7 +172,6 @@ public class PlantReportsController {
             tblReport.setItems(allRows);
         }
     }
-
     @FXML
     public void handleSaveSnapshot(ActionEvent event) {
         String title = txtSnapshotTitle.getText() != null ? txtSnapshotTitle.getText().trim() : "";
@@ -210,24 +179,19 @@ public class PlantReportsController {
             lblReportStatus.setText("Error: Please enter a snapshot title.");
             return;
         }
-
         String type = cmbReportType.getValue();
         String period = cmbFromMonth.getValue();
         String today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
         int total = allRows != null ? allRows.size() : 0;
         int exc = tblReport.getItems() != null ? tblReport.getItems().size() : 0;
-
         PlantReport snap = new PlantReport(title, type, period, today, "Summary of " + type + " for " + period, total, exc);
-
         ArrayList<PlantReport> reports = FileHelper.readList("reports.bin");
         reports.add(snap);
         FileHelper.writeList("reports.bin", reports);
-
         txtSnapshotTitle.clear();
         loadSavedSnapshots();
         lblReportStatus.setText("Snapshot '" + title + "' saved successfully!");
     }
-
     private void loadSavedSnapshots() {
         ArrayList<PlantReport> reports = FileHelper.readList("reports.bin");
         ObservableList<PlantReport> obsList = FXCollections.observableArrayList();
@@ -236,7 +200,6 @@ public class PlantReportsController {
         }
         tblSavedSnapshots.setItems(obsList);
     }
-
     @FXML
     public void handleBackToDashboard(ActionEvent event) {
         try {

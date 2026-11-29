@@ -1,5 +1,4 @@
 package com.group47.foodplant.plantmanager;
-
 import com.group47.foodplant.auth.SessionData;
 import com.group47.foodplant.model.Budget;
 import com.group47.foodplant.model.CombinedResourceItem;
@@ -18,18 +17,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
-/**
- * ResourceRequestsController implements User-1 Goal-7:
- * Reviewing and approving major resource requests and POs with monthly budget verification.
- */
 public class ResourceRequestsController {
-
     @FXML
     private TableView<CombinedResourceItem> tblResources;
     @FXML
@@ -44,29 +36,22 @@ public class ResourceRequestsController {
     private TableColumn<CombinedResourceItem, String> colMonth;
     @FXML
     private TableColumn<CombinedResourceItem, String> colStatus;
-
     @FXML
     private ComboBox<String> cmbTypeFilter;
-
     @FXML
     private Label lblBudgetStatus;
     @FXML
     private Label lblItemDetails;
-
     @FXML
     private RadioButton rbApprove;
     @FXML
     private RadioButton rbReject;
-
     @FXML
     private TextField txtRemarks;
-
     @FXML
     private Label lblMessage;
-
     private ToggleGroup decisionToggleGroup;
     private ObservableList<CombinedResourceItem> allPendingItems;
-
     @FXML
     public void initialize() {
         colItemId.setCellValueFactory(new PropertyValueFactory<CombinedResourceItem, String>("itemId"));
@@ -75,22 +60,17 @@ public class ResourceRequestsController {
         colParty.setCellValueFactory(new PropertyValueFactory<CombinedResourceItem, String>("party"));
         colMonth.setCellValueFactory(new PropertyValueFactory<CombinedResourceItem, String>("budgetMonth"));
         colStatus.setCellValueFactory(new PropertyValueFactory<CombinedResourceItem, String>("status"));
-
         cmbTypeFilter.setItems(FXCollections.observableArrayList("All", "Material", "Maintenance", "Operational", "Purchase Order"));
         cmbTypeFilter.setValue("All");
-
         decisionToggleGroup = new ToggleGroup();
         rbApprove.setToggleGroup(decisionToggleGroup);
         rbReject.setToggleGroup(decisionToggleGroup);
         rbApprove.setSelected(true);
-
         lblItemDetails.setText("Select an item to view details and justification.");
         lblMessage.setText("");
-
         loadBudgetData();
         loadPendingItems();
     }
-
     private void loadBudgetData() {
         ArrayList<Budget> budgets = FileHelper.readList("budget.bin");
         String bText = "Budget Allocation: Not configured";
@@ -105,14 +85,10 @@ public class ResourceRequestsController {
         }
         lblBudgetStatus.setText(bText);
     }
-
     private void loadPendingItems() {
         ArrayList<ResourceRequest> requests = FileHelper.readList("requests.bin");
         ArrayList<PurchaseOrder> pos = FileHelper.readList("purchaseOrders.bin");
-
         allPendingItems = FXCollections.observableArrayList();
-
-        // 1. Pending resource requests
         for (int i = 0; i < requests.size(); i++) {
             ResourceRequest req = requests.get(i);
             if ("Pending".equalsIgnoreCase(req.getStatus())) {
@@ -127,8 +103,6 @@ public class ResourceRequestsController {
                 ));
             }
         }
-
-        // 2. Pending purchase orders awaiting approval
         for (int i = 0; i < pos.size(); i++) {
             PurchaseOrder po = pos.get(i);
             if ("Awaiting Approval".equalsIgnoreCase(po.getStatus())) {
@@ -143,19 +117,15 @@ public class ResourceRequestsController {
                 ));
             }
         }
-
         applyTypeFilter();
     }
-
     @FXML
     public void handleFilter(ActionEvent event) {
         applyTypeFilter();
     }
-
     private void applyTypeFilter() {
         if (allPendingItems == null) return;
         String filter = cmbTypeFilter.getValue();
-
         ObservableList<CombinedResourceItem> filtered = FXCollections.observableArrayList();
         for (int i = 0; i < allPendingItems.size(); i++) {
             CombinedResourceItem item = allPendingItems.get(i);
@@ -165,7 +135,6 @@ public class ResourceRequestsController {
         }
         tblResources.setItems(filtered);
     }
-
     @FXML
     public void handleViewDetails(ActionEvent event) {
         CombinedResourceItem selected = tblResources.getSelectionModel().getSelectedItem();
@@ -177,13 +146,11 @@ public class ResourceRequestsController {
             alert.showAndWait();
             return;
         }
-
         lblItemDetails.setText("Item ID: " + selected.getItemId() + " | Type: " + selected.getRecordType() + "\n" +
                 "Amount: BDT " + selected.getAmount() + " | Party: " + selected.getParty() + "\n" +
                 "Budget Period: " + selected.getBudgetMonth() + " | Status: " + selected.getStatus() + "\n" +
                 "Justification/Notes: " + selected.getJustification());
     }
-
     @FXML
     public void handleSubmitDecision(ActionEvent event) {
         CombinedResourceItem selected = tblResources.getSelectionModel().getSelectedItem();
@@ -191,17 +158,12 @@ public class ResourceRequestsController {
             lblMessage.setText("Error: Please select a request or purchase order first.");
             return;
         }
-
         String remarks = txtRemarks.getText() != null ? txtRemarks.getText().trim() : "";
         boolean isReject = rbReject.isSelected();
-
-        // Event-9: Validation for rejection
         if (isReject && remarks.length() < 10) {
             lblMessage.setText("Error: Rejection reason must contain at least 10 characters.");
             return;
         }
-
-        // Event-11 & 12: Check budget availability if approving
         ArrayList<Budget> budgets = FileHelper.readList("budget.bin");
         Budget targetBudget = null;
         for (int i = 0; i < budgets.size(); i++) {
@@ -210,7 +172,6 @@ public class ResourceRequestsController {
                 break;
             }
         }
-
         if (!isReject && targetBudget != null) {
             if (selected.getAmount() > targetBudget.getAvailable()) {
                 double shortfall = selected.getAmount() - targetBudget.getAvailable();
@@ -218,10 +179,8 @@ public class ResourceRequestsController {
                 return;
             }
         }
-
         String managerId = SessionData.getCurrentSession() != null ? SessionData.getCurrentSession().getUserId() : "100001";
         String timeStr = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
-
         if ("Purchase Order".equalsIgnoreCase(selected.getRecordType())) {
             ArrayList<PurchaseOrder> pos = FileHelper.readList("purchaseOrders.bin");
             for (int i = 0; i < pos.size(); i++) {
@@ -248,28 +207,22 @@ public class ResourceRequestsController {
             }
             FileHelper.writeList("requests.bin", reqs);
         }
-
-        // Update budget if approved
         if (!isReject && targetBudget != null) {
             targetBudget.setReserved(targetBudget.getReserved() + selected.getAmount());
             FileHelper.writeList("budget.bin", budgets);
         }
-
-        // Add notification for requester/Supply Chain
         ArrayList<Notification> notifs = FileHelper.readList("notifications.bin");
         String notifId = "NOTIF-" + System.currentTimeMillis() % 10000;
         String notifMsg = selected.getRecordType() + " " + selected.getItemId() + " was " +
                 (isReject ? "Rejected" : "Approved") + " by Plant Manager: " + remarks;
         notifs.add(new Notification(notifId, "Supply Chain & Inventory Officer", "All", notifMsg, timeStr, false));
         FileHelper.writeList("notifications.bin", notifs);
-
         lblMessage.setText("Decision submitted successfully: " + (isReject ? "Rejected" : "Approved"));
         txtRemarks.clear();
         loadBudgetData();
         loadPendingItems();
         lblItemDetails.setText("Item processed. Select another item if available.");
     }
-
     @FXML
     public void handleBackToDashboard(ActionEvent event) {
         try {
