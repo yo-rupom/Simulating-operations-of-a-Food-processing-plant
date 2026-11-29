@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="480.0" prefWidth="680.0" spacing="18.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.MaintenanceDashboardController">
+    <padding>
+        <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Label text="Maintenance Technician Dashboard (User 7)">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        <Button onAction="#handleSignOut" text="Sign Out" />
+    </HBox>
+
+    <Label fx:id="lblWelcome" text="Welcome" />
+
+    <GridPane alignment="CENTER" hgap="15.0" vgap="15.0">
+        <Button fx:id="btnViewMachineList" onAction="#handleViewMachineList" prefHeight="45.0" prefWidth="250.0" text="1. View Machine List" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Button fx:id="btnReportProblem" onAction="#handleReportProblem" prefHeight="45.0" prefWidth="250.0" text="2. Report Machine Problem" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Button fx:id="btnViewRequests" onAction="#handleViewRequests" prefHeight="45.0" prefWidth="250.0" text="3. View Maintenance Requests" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Button fx:id="btnUpdateStatus" onAction="#handleUpdateStatus" prefHeight="45.0" prefWidth="250.0" text="4. Update Request Status" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Button fx:id="btnRecordRepair" onAction="#handleRecordRepair" prefHeight="45.0" prefWidth="250.0" text="5. Record Repair Details" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Button fx:id="btnScheduleMaintenance" onAction="#handleScheduleMaintenance" prefHeight="45.0" prefWidth="250.0" text="6. Schedule Maintenance" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Button fx:id="btnRecordSpareParts" onAction="#handleRecordSpareParts" prefHeight="45.0" prefWidth="250.0" text="7. Manage Spare Parts" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Button fx:id="btnViewHistory" onAction="#handleViewHistory" prefHeight="45.0" prefWidth="250.0" text="8. View Maintenance History" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+    </GridPane>
+</VBox>

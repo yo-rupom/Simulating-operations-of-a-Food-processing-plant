@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="690.0" prefWidth="920.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.CheckEmergencyEquipmentController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Check Emergency Equipment (User 8 - Goal 8)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="Location:" />
+        <ComboBox fx:id="cmbLocation" prefWidth="150.0" />
+        <Label text="Status:" />
+        <ComboBox fx:id="cmbStatusFilter" prefWidth="140.0" />
+        <CheckBox fx:id="chkExpiringSoon" text="Expiring within 30 days" />
+        <Button onAction="#handleFilter" text="Filter" />
+    </HBox>
+
+    <HBox spacing="20.0">
+        <Label fx:id="lblOk" text="OK: 0" />
+        <Label fx:id="lblNeedsRepair" text="Needs Repair: 0" />
+        <Label fx:id="lblExpired" text="Expired: 0" />
+    </HBox>
+
+    <TableView fx:id="tblEquipment" prefHeight="240.0">
+        <columns>
+            <TableColumn fx:id="colEqId" prefWidth="85.0" text="Eq. ID" />
+            <TableColumn fx:id="colName" prefWidth="205.0" text="Equipment Name" />
+            <TableColumn fx:id="colLocation" prefWidth="145.0" text="Location" />
+            <TableColumn fx:id="colExpiry" prefWidth="120.0" text="Expiry Date" />
+            <TableColumn fx:id="colLastChecked" prefWidth="125.0" text="Last Checked" />
+            <TableColumn fx:id="colStatus" prefWidth="125.0" text="Status" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="450.0" spacing="8.0">
+            <Label text="Update Selected Equipment Status:" />
+            <HBox spacing="15.0">
+                <RadioButton fx:id="rbOk" text="OK">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="tgStatus" />
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton fx:id="rbNeedsRepair" text="Needs Repair" toggleGroup="$tgStatus" />
+                <RadioButton fx:id="rbExpired" text="Expired" toggleGroup="$tgStatus" />
+            </HBox>
+            <TextArea fx:id="taRemark" prefHeight="80.0" promptText="Remark (required for Needs Repair, max 150 chars)" wrapText="true" />
+            <Button onAction="#handleSaveCheck" text="Save Check" />
+            <Label fx:id="lblError" textFill="RED" wrapText="true" />
+            <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieEquipment" prefHeight="220.0" prefWidth="420.0" title="Emergency Equipment Status" />
+    </HBox>
+</VBox>

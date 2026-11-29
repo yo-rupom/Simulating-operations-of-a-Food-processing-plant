@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="620.0" prefWidth="820.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ManagePpeController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Manage PPE Stock (User 8 - Goal 6)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <CheckBox fx:id="chkLowStockOnly" onAction="#handleFilterLowStock" text="Low Stock Only" />
+    </HBox>
+
+    <TableView fx:id="tblPpe" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="colItemId" prefWidth="90.0" text="Item ID" />
+            <TableColumn fx:id="colName" prefWidth="210.0" text="PPE Name" />
+            <TableColumn fx:id="colSize" prefWidth="105.0" text="Size" />
+            <TableColumn fx:id="colQty" prefWidth="105.0" text="Quantity" />
+            <TableColumn fx:id="colMinLevel" prefWidth="115.0" text="Min Level" />
+            <TableColumn fx:id="colLastUpdated" prefWidth="130.0" text="Last Updated" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="12.0">
+        <Button onAction="#handleAddItemMode" text="Add New PPE Item" />
+        <Button onAction="#handleUpdateQtyMode" text="Update Selected Quantity" />
+        <Label fx:id="lblMode" text="Mode: Add New PPE Item" textFill="BLUE" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Name:" />
+        <TextField fx:id="txtName" prefWidth="190.0" promptText="e.g. Gloves, Hairnet" />
+        <Label text="Size:" />
+        <ComboBox fx:id="cmbSize" prefWidth="110.0" />
+        <Label text="Qty:" />
+        <TextField fx:id="txtQty" prefWidth="80.0" />
+        <Label text="Min Level:" />
+        <TextField fx:id="txtMin" prefWidth="80.0" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <RadioButton fx:id="rbAdd" text="Add Stock">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgAdjust" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbIssue" text="Issue Stock" toggleGroup="$tgAdjust" />
+        <Label text="Adjustment Qty:" />
+        <TextField fx:id="txtAdjust" prefWidth="100.0" />
+        <Button onAction="#handleSave" text="Save" />
+    </HBox>
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+</VBox>

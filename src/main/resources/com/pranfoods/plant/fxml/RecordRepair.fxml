@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="660.0" prefWidth="780.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.RecordRepairController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Record Repair Details (User 7 - Goal 5)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <Label text="Select In-Progress Request:" />
+    <ComboBox fx:id="cmbRequest" prefWidth="450.0" promptText="Choose In Progress request" />
+
+    <Label text="Repair Work Done (10 - 300 chars):" />
+    <TextArea fx:id="taRepair" prefHeight="80.0" promptText="Describe the repair steps completed..." wrapText="true" />
+
+    <Label text="Spare Parts Used:" />
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <ComboBox fx:id="cmbPart" prefWidth="280.0" promptText="Select spare part" />
+        <TextField fx:id="txtQuantity" prefWidth="90.0" promptText="Qty" />
+        <Button onAction="#handleAddPart" text="Add Part" />
+    </HBox>
+
+    <TableView fx:id="tblPartsUsed" prefHeight="140.0">
+        <columns>
+            <TableColumn fx:id="colPartId" prefWidth="120.0" text="Part ID" />
+            <TableColumn fx:id="colPartName" prefWidth="280.0" text="Part Name" />
+            <TableColumn fx:id="colPartQty" prefWidth="120.0" text="Quantity Used" />
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Label text="Repair Cost (BDT):" />
+        <TextField fx:id="txtCost" prefWidth="120.0" promptText="e.g. 1200.50" />
+        <Label text="Repair Date:" />
+        <DatePicker fx:id="dpRepairDate" />
+    </HBox>
+
+    <Label text="Remarks (optional):" />
+    <TextArea fx:id="taRemarks" prefHeight="55.0" wrapText="true" />
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+
+    <Button fx:id="btnSaveRepair" onAction="#handleSaveRepair" text="Save Repair" />
+</VBox>

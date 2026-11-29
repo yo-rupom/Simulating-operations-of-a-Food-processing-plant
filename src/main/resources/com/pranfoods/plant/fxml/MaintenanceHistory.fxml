@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="680.0" prefWidth="960.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.MaintenanceHistoryController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Maintenance &amp; Repair History (User 7 - Goal 8)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Machine:" />
+        <ComboBox fx:id="cmbMachine" prefWidth="170.0" />
+        <RadioButton fx:id="rbAll" text="All">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgHistType" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbRepair" text="Repair" toggleGroup="$tgHistType" />
+        <RadioButton fx:id="rbSchedule" text="Schedule" toggleGroup="$tgHistType" />
+        <Label text="From:" />
+        <DatePicker fx:id="dpFrom" prefWidth="120.0" />
+        <Label text="To:" />
+        <DatePicker fx:id="dpTo" prefWidth="120.0" />
+        <CheckBox fx:id="chkWithParts" text="With Parts" />
+        <Button onAction="#handleSearch" text="Search" />
+    </HBox>
+    <Label fx:id="lblError" textFill="RED" />
+
+    <HBox spacing="20.0">
+        <Label fx:id="lblTotalRepairs" text="Total Repairs: 0" />
+        <Label fx:id="lblTotalCost" text="Total Cost: BDT 0.00" />
+        <Label fx:id="lblAvgTime" text="Avg Repair Time: 0.0 days" />
+        <Label fx:id="lblMostBreakdowns" text="Most Breakdowns: N/A" />
+    </HBox>
+
+    <TableView fx:id="tblHistory" prefHeight="240.0">
+        <columns>
+            <TableColumn fx:id="colDate" prefWidth="90.0" text="Date" />
+            <TableColumn fx:id="colMachine" prefWidth="145.0" text="Machine" />
+            <TableColumn fx:id="colType" prefWidth="75.0" text="Type" />
+            <TableColumn fx:id="colActivity" prefWidth="165.0" text="Problem / Activity" />
+            <TableColumn fx:id="colRepair" prefWidth="165.0" text="Work Performed" />
+            <TableColumn fx:id="colParts" prefWidth="135.0" text="Parts Used" />
+            <TableColumn fx:id="colCost" prefWidth="75.0" text="Cost" />
+            <TableColumn fx:id="colTechnician" prefWidth="75.0" text="Tech ID" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="470.0" spacing="6.0">
+            <Button onAction="#handleViewDetails" text="View Selected Record Details" />
+            <TextArea fx:id="taDetails" editable="false" prefHeight="165.0" promptText="Select a row and click View Details" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieBreakdowns" prefHeight="195.0" prefWidth="430.0" title="Breakdowns per Machine" />
+    </HBox>
+</VBox>

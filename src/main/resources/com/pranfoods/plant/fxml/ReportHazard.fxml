@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="470.0" prefWidth="600.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ReportHazardController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Report Workplace Hazard (User 8 - Goal 3)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Label text="Hazard Type:" />
+        <ComboBox fx:id="cmbHazardType" prefWidth="200.0" promptText="Select type" />
+        <Label text="Location:" />
+        <ComboBox fx:id="cmbLocation" prefWidth="180.0" promptText="Select area" />
+    </HBox>
+
+    <Label text="Severity:" />
+    <HBox spacing="15.0">
+        <RadioButton fx:id="rbLow" text="Low">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgSeverity" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbMedium" text="Medium" toggleGroup="$tgSeverity" />
+        <RadioButton fx:id="rbHigh" text="High" toggleGroup="$tgSeverity" />
+        <RadioButton fx:id="rbCritical" text="Critical" toggleGroup="$tgSeverity" />
+    </HBox>
+
+    <Label text="Hazard Description (10 - 300 chars):" />
+    <TextArea fx:id="taDescription" onKeyTyped="#handleTextChanged" prefHeight="120.0" promptText="Describe the workplace hazard..." wrapText="true" />
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Hyperlink fx:id="hlManageHazards" onAction="#handleOpenManageHazards" text="Open in Manage Hazard Reports (Goal 4)" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+
+    <HBox spacing="12.0">
+        <Button onAction="#handleSubmit" text="Submit Hazard" />
+        <Button onAction="#handleReportAnother" text="Report Another" />
+    </HBox>
+</VBox>

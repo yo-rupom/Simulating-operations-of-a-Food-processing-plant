@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="560.0" prefWidth="820.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.UpdateRequestStatusController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Update Maintenance Request Status (User 7 - Goal 4)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <TableView fx:id="tblRequests" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="colReqId" prefWidth="80.0" text="Req ID" />
+            <TableColumn fx:id="colMachine" prefWidth="170.0" text="Machine" />
+            <TableColumn fx:id="colProblem" prefWidth="250.0" text="Problem" />
+            <TableColumn fx:id="colPriority" prefWidth="85.0" text="Priority" />
+            <TableColumn fx:id="colStatus" prefWidth="95.0" text="Current Status" />
+            <TableColumn fx:id="colDate" prefWidth="95.0" text="Reported" />
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="New Status:" />
+        <ComboBox fx:id="cmbNewStatus" prefWidth="170.0" promptText="Choose new status" />
+    </HBox>
+
+    <Label text="Remarks (optional, max 200 chars):" />
+    <TextArea fx:id="taRemarks" prefHeight="75.0" promptText="Enter transition remarks..." wrapText="true" />
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Button onAction="#handleUpdate" text="Update Status" />
+        <Hyperlink fx:id="hlRecordRepair" onAction="#handleOpenRecordRepair" text="Go to Record Repair (Goal 5)" />
+    </HBox>
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+</VBox>

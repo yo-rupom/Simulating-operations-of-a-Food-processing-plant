@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="700.0" prefWidth="940.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ManageHazardsController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Manage Hazard Reports (User 8 - Goal 4)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="Status:" />
+        <ComboBox fx:id="cmbStatusFilter" prefWidth="140.0" />
+        <Label text="Severity:" />
+        <ComboBox fx:id="cmbSeverityFilter" prefWidth="130.0" />
+        <CheckBox fx:id="chkUnresolvedOnly" text="Unresolved Only" />
+        <Button onAction="#handleFilter" text="Filter" />
+    </HBox>
+
+    <HBox spacing="20.0">
+        <Label fx:id="lblOpen" text="Open: 0" />
+        <Label fx:id="lblUnderReview" text="Under Review: 0" />
+        <Label fx:id="lblResolved" text="Resolved: 0" />
+        <Label fx:id="lblClosed" text="Closed: 0" />
+    </HBox>
+
+    <TableView fx:id="tblHazards" onMouseClicked="#handleSelectHazard" prefHeight="220.0">
+        <columns>
+            <TableColumn fx:id="colHazardId" prefWidth="90.0" text="Hazard ID" />
+            <TableColumn fx:id="colType" prefWidth="175.0" text="Type" />
+            <TableColumn fx:id="colLocation" prefWidth="145.0" text="Location" />
+            <TableColumn fx:id="colSeverity" prefWidth="105.0" text="Severity" />
+            <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+            <TableColumn fx:id="colDate" prefWidth="120.0" text="Reported Date" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="470.0" spacing="8.0">
+            <TextArea fx:id="taDetails" editable="false" prefHeight="110.0" promptText="Click a hazard row to inspect and update..." wrapText="true" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="New Status:" />
+                <ComboBox fx:id="cmbNewStatus" prefWidth="150.0" />
+                <Button onAction="#handleUpdate" text="Update Status" />
+            </HBox>
+            <TextArea fx:id="taActionTaken" prefHeight="65.0" promptText="Action taken (required for Resolved / Closed, max 200 chars)" wrapText="true" />
+            <Label fx:id="lblError" textFill="RED" wrapText="true" />
+            <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieHazardStatus" prefHeight="230.0" prefWidth="420.0" title="Hazards by Status" />
+    </HBox>
+</VBox>

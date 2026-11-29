@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="470.0" prefWidth="600.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ReportProblemController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Report Machine Problem (User 7 - Goal 2)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <Label text="Select Machine:" />
+    <ComboBox fx:id="cmbMachine" prefWidth="350.0" promptText="Choose machine" />
+
+    <Label text="Report Date:" />
+    <DatePicker fx:id="dpDate" />
+
+    <Label text="Priority:" />
+    <HBox spacing="15.0">
+        <RadioButton fx:id="rbLow" text="Low">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgPriority" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbMedium" text="Medium" toggleGroup="$tgPriority" />
+        <RadioButton fx:id="rbHigh" text="High" toggleGroup="$tgPriority" />
+        <RadioButton fx:id="rbCritical" text="Critical" toggleGroup="$tgPriority" />
+    </HBox>
+
+    <Label text="Problem Description (10 - 300 characters):" />
+    <TextArea fx:id="taDescription" onKeyTyped="#handleTextChanged" prefHeight="120.0" promptText="Describe the machine fault or abnormality..." wrapText="true" />
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+
+    <HBox spacing="12.0">
+        <Button onAction="#handleSubmit" text="Submit Problem" />
+        <Button onAction="#handleReportAnother" text="Report Another" />
+    </HBox>
+</VBox>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="640.0" prefWidth="860.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.SparePartsController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Manage Spare Parts (User 7 - Goal 7)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <CheckBox fx:id="chkLowStockOnly" onAction="#handleFilterLowStock" text="Low Stock Only" />
+    </HBox>
+
+    <TableView fx:id="tblParts" prefHeight="240.0">
+        <columns>
+            <TableColumn fx:id="colPartId" prefWidth="80.0" text="Part ID" />
+            <TableColumn fx:id="colPartName" prefWidth="200.0" text="Part Name" />
+            <TableColumn fx:id="colMachineId" prefWidth="120.0" text="Machine ID" />
+            <TableColumn fx:id="colQty" prefWidth="90.0" text="Quantity" />
+            <TableColumn fx:id="colReorder" prefWidth="105.0" text="Reorder Level" />
+            <TableColumn fx:id="colUnitCost" prefWidth="95.0" text="Unit Cost" />
+            <TableColumn fx:id="colLastUpdated" prefWidth="110.0" text="Last Updated" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="12.0">
+        <Button onAction="#handleAddNewMode" text="Add New Part" />
+        <Button onAction="#handleUpdateQtyMode" text="Update Selected Quantity" />
+        <Label fx:id="lblMode" text="Mode: Add New Spare Part" textFill="BLUE" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Name:" />
+        <TextField fx:id="txtName" prefWidth="180.0" promptText="3-40 chars" />
+        <Label text="Machine:" />
+        <ComboBox fx:id="cmbMachine" prefWidth="110.0" />
+        <Label text="Qty:" />
+        <TextField fx:id="txtQty" prefWidth="70.0" />
+        <Label text="Reorder:" />
+        <TextField fx:id="txtReorder" prefWidth="70.0" />
+        <Label text="Unit Cost:" />
+        <TextField fx:id="txtUnitCost" prefWidth="80.0" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <RadioButton fx:id="rbAddStock" text="Add Stock">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgAdjust" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbUseStock" text="Use Stock" toggleGroup="$tgAdjust" />
+        <Label text="Adjust Qty:" />
+        <TextField fx:id="txtAdjust" prefWidth="80.0" />
+        <Label text="Reason:" />
+        <TextField fx:id="txtReason" prefWidth="240.0" promptText="Optional reason (max 100 chars)" />
+        <Button onAction="#handleSave" text="Save" />
+    </HBox>
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+</VBox>

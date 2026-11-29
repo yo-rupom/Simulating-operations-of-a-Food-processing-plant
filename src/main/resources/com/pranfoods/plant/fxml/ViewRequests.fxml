@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="660.0" prefWidth="940.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ViewRequestsController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="View Maintenance Requests (User 7 - Goal 3)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <Button onAction="#handleRefresh" text="Refresh" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Status:" />
+        <ComboBox fx:id="cmbStatus" prefWidth="120.0" />
+        <Label text="Priority:" />
+        <ComboBox fx:id="cmbPriority" prefWidth="110.0" />
+        <Label text="From:" />
+        <DatePicker fx:id="dpFrom" prefWidth="125.0" />
+        <Label text="To:" />
+        <DatePicker fx:id="dpTo" prefWidth="125.0" />
+        <CheckBox fx:id="chkOnlyMine" text="Only Mine" />
+        <Button onAction="#handleApplyFilter" text="Apply Filter" />
+    </HBox>
+    <Label fx:id="lblError" textFill="RED" />
+
+    <HBox spacing="15.0">
+        <Label fx:id="lblPending" text="Pending: 0" />
+        <Label fx:id="lblInProgress" text="In Progress: 0" />
+        <Label fx:id="lblCompleted" text="Completed: 0" />
+    </HBox>
+
+    <TableView fx:id="tblRequests" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="colReqId" prefWidth="80.0" text="Req ID" />
+            <TableColumn fx:id="colMachine" prefWidth="170.0" text="Machine" />
+            <TableColumn fx:id="colProblem" prefWidth="250.0" text="Problem" />
+            <TableColumn fx:id="colPriority" prefWidth="85.0" text="Priority" />
+            <TableColumn fx:id="colStatus" prefWidth="95.0" text="Status" />
+            <TableColumn fx:id="colDate" prefWidth="105.0" text="Reported Date" />
+            <TableColumn fx:id="colReportedBy" prefWidth="95.0" text="Reported By" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="460.0" spacing="6.0">
+            <Button onAction="#handleViewDetails" text="View Selected Request Details" />
+            <TextArea fx:id="taDetails" editable="false" prefHeight="165.0" promptText="Select a request and click View Details" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieRequestStatus" prefHeight="195.0" prefWidth="420.0" title="Request Status Share" />
+    </HBox>
+</VBox>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="680.0" prefWidth="950.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.ViewInspectionsController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="View Safety Inspections (User 8 - Goal 2)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Area:" />
+        <ComboBox fx:id="cmbArea" prefWidth="140.0" />
+        <RadioButton fx:id="rbAll" text="All">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgFilter" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbPass" text="Pass" toggleGroup="$tgFilter" />
+        <RadioButton fx:id="rbMinor" text="Minor Issues" toggleGroup="$tgFilter" />
+        <RadioButton fx:id="rbFail" text="Fail" toggleGroup="$tgFilter" />
+        <Label text="From:" />
+        <DatePicker fx:id="dpFrom" prefWidth="115.0" />
+        <Label text="To:" />
+        <DatePicker fx:id="dpTo" prefWidth="115.0" />
+        <CheckBox fx:id="chkLast30Days" onAction="#handleLast30DaysToggle" text="Last 30 Days" />
+        <Button onAction="#handleFilter" text="Filter" />
+    </HBox>
+    <Label fx:id="lblError" textFill="RED" />
+
+    <HBox spacing="20.0">
+        <Label fx:id="lblPass" text="Pass: 0" />
+        <Label fx:id="lblMinor" text="Minor Issues: 0" />
+        <Label fx:id="lblFail" text="Fail: 0" />
+        <Label fx:id="lblPassRate" text="Pass Rate: 0.0%" />
+    </HBox>
+
+    <TableView fx:id="tblInspections" prefHeight="240.0">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="90.0" text="Insp. ID" />
+            <TableColumn fx:id="colDate" prefWidth="105.0" text="Date" />
+            <TableColumn fx:id="colArea" prefWidth="135.0" text="Area" />
+            <TableColumn fx:id="colResult" prefWidth="110.0" text="Result" />
+            <TableColumn fx:id="colNotes" prefWidth="310.0" text="Notes" />
+            <TableColumn fx:id="colInspector" prefWidth="145.0" text="Inspector" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="460.0" spacing="6.0">
+            <Button onAction="#handleViewDetails" text="View Selected Inspection Details" />
+            <TextArea fx:id="taDetails" editable="false" prefHeight="165.0" promptText="Select an inspection row and click View Details" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieResults" prefHeight="195.0" prefWidth="430.0" title="Inspection Results" />
+    </HBox>
+</VBox>

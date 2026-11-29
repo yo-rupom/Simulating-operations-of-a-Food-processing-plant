@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="660.0" prefWidth="920.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.MachineListController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Plant Machine List (User 7 - Goal 1)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblMessage" textFill="BLUE" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Status:" />
+        <ComboBox fx:id="cmbStatus" prefWidth="140.0" />
+        <RadioButton fx:id="rbById" text="By ID">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgSearch" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbByName" text="By Name" toggleGroup="$tgSearch" />
+        <CheckBox fx:id="chkOverdueOnly" text="Overdue Only" />
+        <TextField fx:id="txtSearch" prefWidth="160.0" promptText="Search ID or Name" />
+        <Button onAction="#handleSearch" text="Search" />
+        <Button onAction="#handleResetFilter" text="Reset" />
+    </HBox>
+    <Label fx:id="lblError" textFill="RED" />
+
+    <HBox spacing="15.0">
+        <Label fx:id="lblTotal" text="Total: 0" />
+        <Label fx:id="lblRunning" text="Running: 0" />
+        <Label fx:id="lblMaintenance" text="Under Maint: 0" />
+        <Label fx:id="lblFaulty" text="Faulty: 0" />
+    </HBox>
+
+    <TableView fx:id="tblMachines" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="75.0" text="Machine ID" />
+            <TableColumn fx:id="colName" prefWidth="170.0" text="Name" />
+            <TableColumn fx:id="colLine" prefWidth="80.0" text="Line" />
+            <TableColumn fx:id="colLocation" prefWidth="130.0" text="Location" />
+            <TableColumn fx:id="colStatus" prefWidth="140.0" text="Status" />
+            <TableColumn fx:id="colLastMaint" prefWidth="120.0" text="Last Maint." />
+            <TableColumn fx:id="colNextDue" prefWidth="120.0" text="Next Due" />
+        </columns>
+    </TableView>
+
+    <HBox spacing="15.0">
+        <VBox prefWidth="430.0" spacing="6.0">
+            <Button onAction="#handleViewDetails" text="View Selected Machine Details" />
+            <TextArea fx:id="taDetails" editable="false" prefHeight="160.0" promptText="Select a machine and click View Details" wrapText="true" />
+        </VBox>
+        <PieChart fx:id="pieStatus" prefHeight="195.0" prefWidth="430.0" title="Machines by Status" />
+    </HBox>
+</VBox>

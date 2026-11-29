@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="490.0" prefWidth="600.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.RecordInspectionController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Button onAction="#handleBack" text="Back" />
+        <Label text="Record Safety Inspection (User 8 - Goal 1)">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Inspector:" />
+        <Label fx:id="lblInspector" text="Safety Officer" />
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <Label text="Inspection Date:" />
+        <DatePicker fx:id="dpDate" />
+        <Label text="Plant Area:" />
+        <ComboBox fx:id="cmbArea" prefWidth="200.0" promptText="Select area" />
+    </HBox>
+
+    <Label text="Inspection Result:" />
+    <HBox spacing="15.0">
+        <RadioButton fx:id="rbPass" text="Pass">
+            <toggleGroup>
+                <ToggleGroup fx:id="tgResult" />
+            </toggleGroup>
+        </RadioButton>
+        <RadioButton fx:id="rbMinor" text="Minor Issues" toggleGroup="$tgResult" />
+        <RadioButton fx:id="rbFail" text="Fail" toggleGroup="$tgResult" />
+    </HBox>
+
+    <Label text="Inspection Notes (10 - 300 chars; mandatory for Minor Issues / Fail):" />
+    <TextArea fx:id="taNotes" onKeyTyped="#handleTextChanged" prefHeight="120.0" promptText="Enter inspection findings..." wrapText="true" />
+
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+    <Label fx:id="lblSuccess" textFill="GREEN" wrapText="true" />
+
+    <HBox spacing="12.0">
+        <Button onAction="#handleSave" text="Save Inspection" />
+        <Button onAction="#handleRecordAnother" text="Record Another" />
+    </HBox>
+</VBox>

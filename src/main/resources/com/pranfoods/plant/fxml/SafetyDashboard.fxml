@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="480.0" prefWidth="680.0" spacing="18.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.pranfoods.plant.controller.SafetyDashboardController">
+    <padding>
+        <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
+        <Label text="Safety Officer Dashboard (User 8)">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        <Button onAction="#handleSignOut" text="Sign Out" />
+    </HBox>
+
+    <Label fx:id="lblWelcome" text="Welcome" />
+
+    <GridPane alignment="CENTER" hgap="15.0" vgap="15.0">
+        <Button fx:id="btnRecordInspection" onAction="#handleRecordInspection" prefHeight="45.0" prefWidth="250.0" text="1. Record Safety Inspection" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Button fx:id="btnViewInspections" onAction="#handleViewInspections" prefHeight="45.0" prefWidth="250.0" text="2. View Safety Inspections" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <Button fx:id="btnReportHazard" onAction="#handleReportHazard" prefHeight="45.0" prefWidth="250.0" text="3. Report Workplace Hazard" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <Button fx:id="btnManageHazards" onAction="#handleManageHazards" prefHeight="45.0" prefWidth="250.0" text="4. Manage Hazard Reports" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Button fx:id="btnRecordIncident" onAction="#handleRecordIncident" prefHeight="45.0" prefWidth="250.0" text="5. Record Safety Incident" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Button fx:id="btnManagePpe" onAction="#handleManagePpe" prefHeight="45.0" prefWidth="250.0" text="6. Manage PPE Stock" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Button fx:id="btnScheduleTraining" onAction="#handleScheduleTraining" prefHeight="45.0" prefWidth="250.0" text="7. Schedule Safety Training" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Button fx:id="btnCheckEquipment" onAction="#handleCheckEquipment" prefHeight="45.0" prefWidth="250.0" text="8. Check Emergency Equipment" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+    </GridPane>
+</VBox>
