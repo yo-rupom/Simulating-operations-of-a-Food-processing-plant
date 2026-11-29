@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="690.0" prefWidth="960.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.dummytest1.ashfak.supplychain.ReceiveMaterialsController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label maxWidth="1.7976931348623157E308" text="Receive Raw Materials Against Purchase Order (GRN)" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back" />
+            </children>
+        </HBox>
+
+        <GridPane hgap="12.0" vgap="8.0">
+            <children>
+                <Label text="Select PO (Open / Partial):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbPo" onAction="#handlePoSelected" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Challan / Invoice No:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="txtChallanNo" promptText="e.g. CH-2026-881" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text="Delivery Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpDeliveryDate" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Receiver Name:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <TextField fx:id="txtReceiverName" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            </children>
+        </GridPane>
+
+        <CheckBox fx:id="chkSendToQc" mnemonicParsing="false" selected="true" text="Send received food-grade materials for QC inspection (Quarantine until QC approves)" />
+
+        <Label text="PO Line Items (Select a row below to record delivery):" />
+        <TableView fx:id="tblPoLines" prefHeight="155.0">
+            <columns>
+                <TableColumn fx:id="colMaterial" prefWidth="220.0" text="Material" />
+                <TableColumn fx:id="colUnit" prefWidth="80.0" text="Unit" />
+                <TableColumn fx:id="colOrdered" prefWidth="120.0" text="Ordered Qty" />
+                <TableColumn fx:id="colAlreadyReceived" prefWidth="140.0" text="Already Received" />
+                <TableColumn fx:id="colRemaining" prefWidth="140.0" text="Remaining Qty" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Receive Now:" />
+                <TextField fx:id="txtReceiveNow" prefWidth="85.0" promptText="Qty" />
+                <Label text="Lot No:" />
+                <TextField fx:id="txtLotNo" prefWidth="120.0" promptText="LOT-2026-01" />
+                <Label text="Expiry Date:" />
+                <DatePicker fx:id="dpExpiryDate" prefWidth="135.0" />
+                <Label text="Condition:" />
+                <ComboBox fx:id="cmbCondition" prefWidth="105.0" />
+                <Button mnemonicParsing="false" onAction="#handleAddDeliveryLine" text="Add Line Receipt" />
+            </children>
+        </HBox>
+
+        <Label text="Staged Delivery Lines for GRN:" />
+        <TableView fx:id="tblStagedLines" prefHeight="155.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colStagedMat" prefWidth="200.0" text="Material" />
+                <TableColumn fx:id="colStagedQty" prefWidth="100.0" text="Qty" />
+                <TableColumn fx:id="colStagedLot" prefWidth="130.0" text="Lot No." />
+                <TableColumn fx:id="colStagedExpiry" prefWidth="120.0" text="Expiry Date" />
+                <TableColumn fx:id="colStagedCondition" prefWidth="110.0" text="Condition" />
+                <TableColumn fx:id="colStagedQc" prefWidth="160.0" text="QC Status" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleConfirmReceipt" text="Confirm Receipt &amp; Save GRN" />
+                <Button mnemonicParsing="false" onAction="#handleExportGrn" text="Export GRN" />
+                <Button mnemonicParsing="false" onAction="#handleReset" text="Receive Another" />
+            </children>
+        </HBox>
+        <Label fx:id="lblMessage" textFill="#b91c1c" wrapText="true" />
+    </children>
+</VBox>

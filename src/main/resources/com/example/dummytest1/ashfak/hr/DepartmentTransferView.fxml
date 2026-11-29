@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="560.0" prefWidth="880.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.dummytest1.ashfak.hr.DepartmentTransferController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Department Assignment &amp; Transfers" HBox.hgrow="ALWAYS">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Employee:" />
+                <ComboBox fx:id="cmbEmployee" prefWidth="210.0" />
+                <Label text="Target Dept:" />
+                <ComboBox fx:id="cmbTargetDept" prefWidth="150.0" />
+                <Label text="Reason:" />
+                <TextField fx:id="txtReason" promptText="Transfer reason" prefWidth="170.0" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleTransfer" text="Transfer Employee" />
+                <Button mnemonicParsing="false" onAction="#handleSetHead" text="Set as Department Head" />
+                <Button mnemonicParsing="false" onAction="#handleRefresh" text="Refresh" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblTransfers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTransferId" text="Transfer ID" prefWidth="90" />
+                <TableColumn fx:id="colEmpId" text="Emp ID" prefWidth="75" />
+                <TableColumn fx:id="colEmpName" text="Employee Name" prefWidth="140" />
+                <TableColumn fx:id="colFromDept" text="From Dept" prefWidth="115" />
+                <TableColumn fx:id="colToDept" text="To Dept" prefWidth="115" />
+                <TableColumn fx:id="colDate" text="Effective Date" prefWidth="105" />
+                <TableColumn fx:id="colReason" text="Reason" prefWidth="140" />
+                <TableColumn fx:id="colApprovedBy" text="By" prefWidth="70" />
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblCount" text="Total Transfers: 0" />
+    </children>
+</VBox>

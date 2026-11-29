@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="540.0" prefWidth="860.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.dummytest1.ashfak.hr.LeaveRequestsController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Manage Leave Requests" HBox.hgrow="ALWAYS">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Filter by Status:" />
+                <ComboBox fx:id="cmbStatus" promptText="All" prefWidth="130.0" onAction="#handleFilter" />
+                <Label text="Department:" />
+                <ComboBox fx:id="cmbDept" promptText="All" prefWidth="150.0" onAction="#handleFilter" />
+                <Button mnemonicParsing="false" onAction="#handleRefresh" text="Refresh" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblLeaves" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colReqId" text="Request ID" prefWidth="90" />
+                <TableColumn fx:id="colEmpId" text="Emp ID" prefWidth="70" />
+                <TableColumn fx:id="colEmpName" text="Name" prefWidth="130" />
+                <TableColumn fx:id="colDept" text="Department" prefWidth="110" />
+                <TableColumn fx:id="colType" text="Type" prefWidth="80" />
+                <TableColumn fx:id="colFrom" text="From" prefWidth="90" />
+                <TableColumn fx:id="colTo" text="To" prefWidth="90" />
+                <TableColumn fx:id="colDays" text="Days" prefWidth="50" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90" />
+                <TableColumn fx:id="colReason" text="Reason" prefWidth="160" />
+            </columns>
+        </TableView>
+
+        <HBox spacing="10.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleApprove" text="Approve Selected" />
+                <Button mnemonicParsing="false" onAction="#handleReject" text="Reject Selected" />
+                <Label fx:id="lblCount" text="Showing: 0 records" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

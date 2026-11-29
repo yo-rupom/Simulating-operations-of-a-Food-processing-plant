@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="460.0" prefWidth="600.0" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.dummytest1.ashfak.common.LoginController">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+    </padding>
+    <children>
+        <Label text="Pran Foods Operations System">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+        <Label text="Sign In (Process-1)" textFill="#555555">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <VBox maxWidth="340.0" spacing="6.0">
+            <children>
+                <Label text="User ID (6 digits):" />
+                <TextField fx:id="txtUserId" promptText="e.g. 100005 or 100006" />
+                <Label text="Password (8-20 chars, upper, lower, digit):" />
+                <PasswordField fx:id="txtPassword" promptText="Enter password" />
+                <Label fx:id="lblError" textFill="RED" wrapText="true" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" text="Login" />
+            </children>
+        </VBox>
+        <Label text="Quick Demo Login Fill (for testing):" textFill="#444444" />
+        <HBox alignment="CENTER" spacing="12.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleFillUser5" text="Fill User 5 (Supply Chain: 100005)" />
+                <Button mnemonicParsing="false" onAction="#handleFillUser6" text="Fill User 6 (HR Officer: 100006)" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
