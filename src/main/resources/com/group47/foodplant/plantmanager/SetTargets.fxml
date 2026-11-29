@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.SetTargetsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Set Production Targets">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="65.0" prefHeight="560.0" prefWidth="910.0" spacing="20.0">
+         <children>
+            <VBox prefWidth="380.0" spacing="12.0">
+               <children>
+                  <Label text="Target Configuration">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Select Product:" />
+                        <ComboBox fx:id="cmbProduct" onAction="#handleProductSelect" prefWidth="350.0" />
+                     </children>
+                  </VBox>
+                  
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label fx:id="lblUnit" text="Unit: -" />
+                        <Label fx:id="lblMaxCapacity" text="Max Capacity: -" />
+                        <Label fx:id="lblActiveTarget" text="Currently Active Target: -" />
+                     </children>
+                  </VBox>
+                  
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Period Type:" />
+                        <HBox spacing="15.0">
+                           <children>
+                              <RadioButton fx:id="rbDaily" mnemonicParsing="false" onAction="#handlePeriodChange" text="Daily" />
+                              <RadioButton fx:id="rbWeekly" mnemonicParsing="false" onAction="#handlePeriodChange" text="Weekly" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Start Date (dd-MM-yyyy):">
+                           <font>
+                              <Font name="Microsoft JhengHei" size="12.0" />
+                           </font></Label>
+                        <TextField fx:id="txtStartDate" promptText="e.g. 27-11-2026" />
+                     </children>
+                  </VBox>
+                  
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Target Quantity (Units):">
+                           <font>
+                              <Font name="Microsoft JhengHei" size="12.0" />
+                           </font></Label>
+                        <TextField fx:id="txtTargetQty" promptText="e.g. 4500" />
+                     </children>
+                  </VBox>
+                  
+                  <Label fx:id="lblMessage" text="Message label" wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+                  
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button defaultButton="true" mnemonicParsing="false" onAction="#handleSaveTarget" text="Save Target">
+                           <effect>
+                              <DropShadow />
+                           </effect></Button>
+                        <Button mnemonicParsing="false" onAction="#handleSetAnotherTarget" text="Clear Fields">
+                           <effect>
+                              <DropShadow />
+                           </effect></Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="510.0" spacing="10.0">
+               <children>
+                  <Label text="Existing Targets">
+                     <font>
+                        <Font name="Microsoft JhengHei" size="14.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tblTargets" prefHeight="500.0" prefWidth="510.0">
+                    <columns>
+                      <TableColumn fx:id="colProduct" prefWidth="120.0" text="Product" />
+                      <TableColumn fx:id="colPeriodType" prefWidth="75.0" text="Period" />
+                      <TableColumn fx:id="colStartDate" prefWidth="95.0" text="Start Date" />
+                      <TableColumn fx:id="colTargetQty" prefWidth="85.0" text="Target Qty" />
+                      <TableColumn fx:id="colSetBy" prefWidth="65.0" text="Set By" />
+                      <TableColumn fx:id="colStatus" prefWidth="70.0" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

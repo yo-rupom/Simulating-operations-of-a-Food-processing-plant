@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.InspectBatchesController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Inspect Production Batches">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="65.0" prefHeight="565.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Eligible Batches">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleStartInspection" text="Start Inspection">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblBatches" prefHeight="140.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colBatchId" prefWidth="120.0" text="Batch ID" />
+                      <TableColumn fx:id="colProduct" prefWidth="250.0" text="Product" />
+                      <TableColumn fx:id="colActualQty" prefWidth="150.0" text="Actual Qty" />
+                      <TableColumn fx:id="colSupervisor" prefWidth="150.0" text="Supervisor ID" />
+                      <TableColumn fx:id="colStatus" prefWidth="200.0" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <Label fx:id="lblSelectedBatch" prefHeight="35.0" prefWidth="910.0" text="Select a batch from the table and click 'Start Inspection'." wrapText="true">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+
+            <HBox prefHeight="285.0" prefWidth="910.0" spacing="15.0">
+               <children>
+                  <VBox prefWidth="480.0" spacing="8.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                           <children>
+                              <Label text="Type:" />
+                              <RadioButton fx:id="rbInProcess" mnemonicParsing="false" text="In-Process" />
+                              <RadioButton fx:id="rbFinalInspection" mnemonicParsing="false" text="Final Inspection" />
+                           </children>
+                        </HBox>
+                        
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Sampling Plan:" />
+                              <ComboBox fx:id="cmbSamplingPlan" onAction="#handleSamplingPlanChange" prefWidth="110.0">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></ComboBox>
+                              <Label text="Sample Size:" />
+                              <TextField fx:id="txtSampleSize" prefWidth="80.0" />
+                           </children>
+                        </HBox>
+
+                        <Label text="Physical Attribute Checklist:">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <HBox spacing="15.0">
+                           <children>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <CheckBox fx:id="chkAppearance" mnemonicParsing="false" selected="true" text="Appearance OK" />
+                                    <CheckBox fx:id="chkColour" mnemonicParsing="false" selected="true" text="Colour uniform" />
+                                    <CheckBox fx:id="chkOdour" mnemonicParsing="false" selected="true" text="Odour normal" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <CheckBox fx:id="chkSeal" mnemonicParsing="false" selected="true" text="Seal intact" />
+                                    <CheckBox fx:id="chkLabel" mnemonicParsing="false" selected="true" text="Label correct" />
+                                    <CheckBox fx:id="chkForeignMatter" mnemonicParsing="false" selected="true" text="No foreign matter" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Defective Units Found:" />
+                              <TextField fx:id="txtDefects" prefWidth="80.0" promptText="0" text="2" />
+                              <Label fx:id="lblVerdict" text="Verdict: Pending" />
+                           </children>
+                        </HBox>
+
+                        <Button mnemonicParsing="false" onAction="#handleSubmitInspection" prefHeight="32.0" prefWidth="450.0" text="Submit Inspection &amp; Route to Tests">
+                           <effect>
+                              <DropShadow />
+                           </effect></Button>
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="415.0">
+                     <children>
+                        <PieChart fx:id="chartDefects" prefHeight="270.0" prefWidth="415.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Label fx:id="lblMessage" text="Message label">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

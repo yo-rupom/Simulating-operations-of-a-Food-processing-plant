@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.PlantReportsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Plant Reports &amp; Snapshots">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="60.0" prefHeight="45.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <Label text="Report Type:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbReportType" prefWidth="140.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Label text="From:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbFromMonth" prefWidth="125.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Label text="To:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbToMonth" prefWidth="125.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Button mnemonicParsing="false" onAction="#handleGenerateReport" text="Generate Report">
+               <effect>
+                  <DropShadow />
+               </effect></Button>
+            <CheckBox fx:id="chkExceptionsOnly" mnemonicParsing="false" onAction="#handleToggleExceptions" text="Show exceptions only" />
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="115.0" prefHeight="330.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="540.0" spacing="6.0">
+               <children>
+                  <Label text="Report Records Table">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tblReport" prefHeight="300.0" prefWidth="540.0">
+                    <columns>
+                      <TableColumn fx:id="colIdentifier" prefWidth="120.0" text="Record ID" />
+                      <TableColumn fx:id="colCategory" prefWidth="140.0" text="Name / Category" />
+                      <TableColumn fx:id="colQuantity" prefWidth="130.0" text="Quantity / Metric" />
+                      <TableColumn fx:id="colStatus" prefWidth="135.0" text="Status / Verdict" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="355.0">
+               <children>
+                  <PieChart fx:id="chartReport" prefHeight="320.0" prefWidth="355.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="460.0" prefHeight="170.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="350.0" spacing="8.0">
+               <children>
+                  <Label text="Save Report Snapshot">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtSnapshotTitle" promptText="Enter snapshot title (e.g. Nov Quality Review)" />
+                  <Button mnemonicParsing="false" onAction="#handleSaveSnapshot" prefWidth="350.0" text="Save Snapshot">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+                  <Label fx:id="lblReportStatus" text="Status text" wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="545.0" spacing="6.0">
+               <children>
+                  <Label text="Previously Saved Snapshots">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tblSavedSnapshots" prefHeight="130.0" prefWidth="545.0">
+                    <columns>
+                      <TableColumn fx:id="colSnapTitle" prefWidth="180.0" text="Snapshot Title" />
+                      <TableColumn fx:id="colSnapType" prefWidth="100.0" text="Type" />
+                      <TableColumn fx:id="colSnapPeriod" prefWidth="120.0" text="Period" />
+                      <TableColumn fx:id="colSnapDate" prefWidth="130.0" text="Saved Date" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

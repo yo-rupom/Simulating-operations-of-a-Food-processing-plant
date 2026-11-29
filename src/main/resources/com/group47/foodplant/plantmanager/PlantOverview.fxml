@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.PlantOverviewController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0" spacing="10.0">
+         <children>
+            <Label text="Plant Overview Dashboard">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Period:">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+                  <ComboBox fx:id="cmbPeriod" onAction="#handlePeriodChange" prefWidth="120.0">
+                     <effect>
+                        <DropShadow />
+                     </effect></ComboBox>
+                  <Button mnemonicParsing="false" onAction="#handleRefresh" text="Refresh">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="65.0" prefHeight="60.0" prefWidth="910.0" spacing="10.0">
+         <children>
+            <VBox alignment="CENTER" prefWidth="175.0">
+               <children>
+                  <Label text="Production">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblProductionKpi" text="0 units" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="175.0">
+               <children>
+                  <Label text="Inventory">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblInventoryKpi" text="0 items" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="175.0">
+               <children>
+                  <Label text="Machines">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblMachinesKpi" text="0 available" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="175.0">
+               <children>
+                  <Label text="Quality (Pass Rate)">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblQualityKpi" text="100% Pass" wrapText="true" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="175.0">
+               <children>
+                  <Label text="Safety Incidents">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblSafetyKpi" text="0 Open" wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="140.0" prefHeight="420.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="380.0" spacing="8.0">
+               <children>
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Label text="Distribution:">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <RadioButton fx:id="rbMachines" mnemonicParsing="false" onAction="#handleChartCategoryChange" text="Machines" />
+                        <RadioButton fx:id="rbQuality" mnemonicParsing="false" onAction="#handleChartCategoryChange" text="Quality" />
+                        <RadioButton fx:id="rbInventory" mnemonicParsing="false" onAction="#handleChartCategoryChange" text="Inventory" />
+                     </children>
+                  </HBox>
+                  <PieChart fx:id="chartDistribution" prefHeight="380.0" prefWidth="380.0" />
+               </children>
+            </VBox>
+
+            <VBox prefWidth="515.0" spacing="8.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Attention Items (Requires Manager Action)">
+                           <font>
+                              <Font name="Microsoft JhengHei Light" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleViewDetails" text="View Details">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblAttention" prefHeight="310.0" prefWidth="515.0">
+                    <columns>
+                      <TableColumn fx:id="colItem" prefWidth="140.0" text="Item" />
+                      <TableColumn fx:id="colArea" prefWidth="120.0" text="Area / Location" />
+                      <TableColumn fx:id="colSeverity" prefWidth="85.0" text="Severity" />
+                      <TableColumn fx:id="colSince" prefWidth="130.0" text="Since / Due Date" />
+                    </columns>
+                  </TableView>
+                  <Label fx:id="lblDetailInfo" prefHeight="60.0" prefWidth="515.0" text="Detail info here..." wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <Label layoutX="20.0" layoutY="580.0" text="Consolidated live snapshot across plant operations. Read-only view.">
+         <font>
+            <Font name="Microsoft JhengHei UI Light" size="12.0" />
+         </font></Label>
+   </children>
+</AnchorPane>

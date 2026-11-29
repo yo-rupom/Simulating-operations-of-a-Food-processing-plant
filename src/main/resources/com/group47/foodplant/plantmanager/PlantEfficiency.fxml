@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.PlantEfficiencyController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Plant Efficiency &amp; Wastage Monitoring">
+               <font>
+                  <Font name="Comic Sans MS Bold" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="60.0" prefHeight="45.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <Label text="Analysis Period:">
+               <font>
+                  <Font name="Microsoft JhengHei Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbPeriod" prefWidth="150.0" />
+            <Button mnemonicParsing="false" onAction="#handleAnalyse" text="Analyse">
+               <font>
+                  <Font name="Microsoft YaHei" size="12.0" />
+               </font>
+               <effect>
+                  <DropShadow />
+               </effect></Button>
+            <Label fx:id="lblSummary" text="Summary label" />
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="115.0" prefHeight="515.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="540.0" spacing="10.0">
+               <children>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label text="Consolidated Performance KPIs">
+                           <font>
+                              <Font name="Microsoft JhengHei UI Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <TableView fx:id="tblKpi" prefHeight="173.0" prefWidth="591.0">
+                          <columns>
+                            <TableColumn fx:id="colKpi" prefWidth="150.0" text="KPI Metric" />
+                            <TableColumn fx:id="colCurrent" prefWidth="95.0" text="Current" />
+                            <TableColumn fx:id="colPrevious" prefWidth="95.0" text="Previous" />
+                            <TableColumn fx:id="colChange" prefWidth="85.0" text="Change" />
+                            <TableColumn fx:id="colStatus" prefWidth="90.0" text="Status" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+
+                  <VBox prefHeight="310.0" prefWidth="540.0" spacing="8.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label text="Metric Breakdown:">
+                                 <font>
+                                    <Font name="Microsoft JhengHei Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <RadioButton fx:id="rbOutput" mnemonicParsing="false" onAction="#handleMetricChange" text="Output" />
+                              <RadioButton fx:id="rbWastage" mnemonicParsing="false" onAction="#handleMetricChange" text="Wastage" />
+                              <RadioButton fx:id="rbDowntime" mnemonicParsing="false" onAction="#handleMetricChange" text="Downtime" />
+                              <RadioButton fx:id="rbRejection" mnemonicParsing="false" onAction="#handleMetricChange" text="Rejection" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblBreakdown" prefHeight="265.0" prefWidth="540.0">
+                          <columns>
+                            <TableColumn fx:id="colBreakItem" prefWidth="130.0" text="Item / Machine" />
+                            <TableColumn fx:id="colBreakMetric" prefWidth="150.0" text="Product / Category" />
+                            <TableColumn fx:id="colBreakDetail" prefWidth="250.0" text="Metrics &amp; Reason" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="355.0">
+               <children>
+                  <PieChart fx:id="chartOutputSplit" prefHeight="500.0" prefWidth="355.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

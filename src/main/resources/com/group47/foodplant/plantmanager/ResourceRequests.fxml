@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.SepiaTone?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.ResourceRequestsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Resource Requests &amp; PO Approval">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard" />
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="60.0" prefHeight="40.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <Label fx:id="lblBudgetStatus" text="Budget Allocation Status">
+               <font>
+                  <Font name="Microsoft JhengHei Bold" size="13.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Filter:">
+                     <font>
+                        <Font name="Microsoft JhengHei UI" size="12.0" />
+                     </font></Label>
+                  <ComboBox fx:id="cmbTypeFilter" onAction="#handleFilter" prefWidth="150.0">
+                     <effect>
+                        <DropShadow />
+                     </effect></ComboBox>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="110.0" prefHeight="520.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Pending Requests &amp; POs (requests.bin &amp; purchaseOrders.bin)">
+                           <font>
+                              <Font name="Microsoft JhengHei" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleViewDetails" text="View Details" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblResources" prefHeight="180.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colItemId" prefWidth="120.0" text="Item ID" />
+                      <TableColumn fx:id="colType" prefWidth="130.0" text="Record Type" />
+                      <TableColumn fx:id="colAmount" prefWidth="120.0" text="Amount (BDT)" />
+                      <TableColumn fx:id="colParty" prefWidth="180.0" text="Requester / Supplier" />
+                      <TableColumn fx:id="colMonth" prefWidth="140.0" text="Budget Month" />
+                      <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="100.0" prefWidth="910.0" spacing="4.0">
+               <children>
+                  <Label text="Request Justification &amp; Supplier Context:">
+                     <font>
+                        <Font name="Microsoft JhengHei" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblItemDetails" prefHeight="75.0" prefWidth="910.0" text="Select an item above to view details." wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="180.0" prefWidth="910.0" spacing="8.0">
+               <children>
+                  <Label text="Manager Decision &amp; Budget Check">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" spacing="20.0">
+                     <children>
+                        <Label text="Decision:" />
+                        <RadioButton fx:id="rbApprove" mnemonicParsing="false" text="Approve (Reserves Monthly Budget)" />
+                        <RadioButton fx:id="rbReject" mnemonicParsing="false" text="Reject (Requires Reason)" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Remarks:" />
+                        <TextField fx:id="txtRemarks" prefWidth="540.0" promptText="Enter approval comments or mandatory rejection reason (min 10 characters)" />
+                        <Button mnemonicParsing="false" onAction="#handleSubmitDecision" text="Submit Decision">
+                           <effect>
+                              <SepiaTone />
+                           </effect></Button>
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblMessage" text="Message label" wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

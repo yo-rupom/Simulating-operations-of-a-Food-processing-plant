@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.QualityRecordsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Maintain Quality Records &amp; Audit Trail">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="60.0" prefHeight="45.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <Label text="Record Type:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbRecordType" prefWidth="180.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Label text="Result:">
+               <font>
+                  <Font name="Microsoft JhengHei Light" size="12.0" />
+               </font></Label>
+            <RadioButton fx:id="rbAll" mnemonicParsing="false" onAction="#handleFilterChange" text="All" />
+            <RadioButton fx:id="rbPass" mnemonicParsing="false" onAction="#handleFilterChange" text="Pass" />
+            <RadioButton fx:id="rbFail" mnemonicParsing="false" onAction="#handleFilterChange" text="Fail" />
+            <Button mnemonicParsing="false" onAction="#handleSearch" text="Search Records">
+               <effect>
+                  <DropShadow />
+               </effect></Button>
+            <Label fx:id="lblSummary" text="Summary label">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="115.0" prefHeight="315.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="550.0" spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Historical Quality Records">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleViewDetails" text="View Details &amp; History">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblRecords" prefHeight="265.0" prefWidth="550.0">
+                    <columns>
+                      <TableColumn fx:id="colRecordId" prefWidth="110.0" text="Record ID" />
+                      <TableColumn fx:id="colItem" prefWidth="150.0" text="Item / Subject" />
+                      <TableColumn fx:id="colDate" prefWidth="120.0" text="Date / Time" />
+                      <TableColumn fx:id="colResult" prefWidth="80.0" text="Result" />
+                      <TableColumn fx:id="colOfficer" prefWidth="80.0" text="Officer" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="345.0">
+               <children>
+                  <PieChart fx:id="chartResults" prefHeight="295.0" prefWidth="345.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="440.0" prefHeight="195.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="480.0" spacing="4.0">
+               <children>
+                  <Label text="Selected Record Audit Details &amp; Amendments:">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblRecordDetails" prefHeight="160.0" prefWidth="480.0" text="Select a record above to view full history." wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="415.0" spacing="6.0">
+               <children>
+                  <Label text="Append Non-Destructive Amendment:">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtCorrectionReason" promptText="Correction reason (e.g. Lab equipment re-calibration)" />
+                  <TextField fx:id="txtAmendmentNote" promptText="Amendment note (min 10 characters)" />
+                  <Button mnemonicParsing="false" onAction="#handleAddAmendment" prefHeight="32.0" prefWidth="395.0" text="Append Amendment (Never overwrites original)">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+                  <Label fx:id="lblAmendmentMessage" text="Message label" wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="11.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

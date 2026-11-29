@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.RecordMaterialTestController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Record Raw Material Test Results">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="65.0" prefHeight="565.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Shipments Awaiting Lab Tests ">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleEnterResults" text="Enter Results">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblAwaitingTests" prefHeight="150.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colGrnNo" prefWidth="120.0" text="GRN No" />
+                      <TableColumn fx:id="colLineId" prefWidth="100.0" text="Line ID" />
+                      <TableColumn fx:id="colMaterial" prefWidth="250.0" text="Material Name" />
+                      <TableColumn fx:id="colSupplier" prefWidth="230.0" text="Supplier" />
+                      <TableColumn fx:id="colLotNo" prefWidth="180.0" text="Lot Number" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <Label fx:id="lblSelectedLine" prefHeight="40.0" prefWidth="910.0" text="Select a shipment line above and click 'Enter Results'." wrapText="true">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+
+            <HBox prefHeight="260.0" prefWidth="910.0" spacing="15.0">
+               <children>
+                  <VBox prefWidth="480.0" spacing="10.0">
+                     <children>
+                        <Label text="Lab Measurements &amp; Limits:">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="160.0" text="Moisture % (Max 14.0%):">
+                                 <font>
+                                    <Font name="Microsoft JhengHei UI Light" size="12.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtMoisture" prefWidth="280.0" promptText="e.g. 11.5" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="160.0" text="Foreign Matter % (Max 1%):">
+                                 <font>
+                                    <Font name="Microsoft JhengHei UI Light" size="12.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtForeignMatter" prefWidth="280.0" promptText="e.g. 0.2" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="160.0" text="pH Value (3.5 - 7.0):">
+                                 <font>
+                                    <Font name="Microsoft JhengHei UI Light" size="12.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtPh" prefWidth="280.0" promptText="e.g. 5.2" />
+                           </children>
+                        </HBox>
+                        
+                        <Label fx:id="lblEvaluationResult" text="Evaluation: Pending">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="12.0" />
+                           </font>
+                        </Label>
+
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleEvaluate" prefWidth="210.0" text="Evaluate Limits">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                              <Button mnemonicParsing="false" onAction="#handleSaveResults" prefWidth="230.0" text="Save Results">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="415.0">
+                     <children>
+                        <PieChart fx:id="chartParameters" prefHeight="245.0" prefWidth="415.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Label fx:id="lblMessage" text="Message label">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.SepiaTone?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.QualityControlDashboardController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="15.0" prefHeight="50.0" prefWidth="910.0">
+         <children>
+            <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="PRAN Foods - Quality Assurance">
+                     <font>
+                        <Font name="Century" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label text="Role : Quality Control Officer" />
+               </children>
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#handleSignOut" text="Sign Out">
+               <effect>
+                  <SepiaTone />
+               </effect></Button>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="75.0" prefHeight="50.0" prefWidth="910.0">
+         <children>
+            <Label fx:id="welcomeLabel" text="Welcome, Quality Control Officer">
+               <font>
+                  <Font name="Microsoft JhengHei Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="sessionInfoLabel" text="Active Session Information" />
+         </children>
+      </VBox>
+
+      <GridPane hgap="15.0" layoutX="20.0" layoutY="135.0" prefHeight="480.0" prefWidth="910.0" vgap="15.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <Label text="Inspect Incoming Materials">
+                     <font>
+                        <Font name="Microsoft JhengHei Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Perform visual checklist and disposition on incoming supplier GRN lines." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenInspectIncoming" text="Inspect Incoming">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.columnIndex="1">
+               <children>
+                  <Label text="Record Material Test Results">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Record lab tests (moisture, foreign matter, pH) and route to usable stock." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenRecordMaterialTest" text="Record Test Results">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.rowIndex="1">
+               <children>
+                  <Label text="Inspect Production Batches">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="In-process and final batch inspection with sampling plan and defect count." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenInspectBatches" text="Inspect Batches">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <Label text="Perform Quality Tests on Batch">
+                     <font>
+                        <Font name="Microsoft JhengHei UI" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Test batch sample metrics (weight, pH, moisture, appearance score)." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenPerformQualityTests" text="Perform Batch Tests">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.rowIndex="2">
+               <children>
+                  <Label text="Approve Production Batches">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Review quality summary and release passing batches to finished goods." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenApproveBatches" text="Approve Batches">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <Label text="Reject Production Batches">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Formal rejection of failed batches with reason, confirmation, and alerts." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenRejectBatches" text="Reject Batches">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.rowIndex="3">
+               <children>
+                  <Label text="Request Reprocessing">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Check eligibility and issue corrective action (re-mix, re-cook, re-pack)." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenRequestReprocessing" text="Request Reprocessing">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+
+            <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <children>
+                  <Label text="Maintain Quality Records">
+                     <font>
+                        <Font name="Microsoft JhengHei UI Light" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label text="Search quality history, view audit trails, and append non-destructive amendments." wrapText="true" />
+                  <Button mnemonicParsing="false" onAction="#handleOpenQualityRecords" text="Quality Records">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+   </children>
+</AnchorPane>

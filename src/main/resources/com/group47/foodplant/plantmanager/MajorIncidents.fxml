@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.MajorIncidentsController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Major Incident Review">
+               <font>
+                  <Font name="Comic Sans MS Bold" size="18.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="60.0" prefHeight="45.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <Label text="Filter Category:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbTypeFilter" prefWidth="140.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Label text="Status:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbStatusFilter" prefWidth="160.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Button mnemonicParsing="false" onAction="#handleFilter" text="Filter">
+               <effect>
+                  <DropShadow />
+               </effect>
+               <font>
+                  <Font name="Microsoft YaHei" size="12.0" />
+               </font></Button>
+            <Label text="(Showing High/Critical severity incidents by default)">
+               <font>
+                  <Font size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="115.0" prefHeight="515.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Major Incidents ">
+                           <font>
+                              <Font name="Microsoft JhengHei UI Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleViewIncident" text="View Incident">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblIncidents" prefHeight="180.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colIncidentId" prefWidth="110.0" text="Incident ID" />
+                      <TableColumn fx:id="colDate" prefWidth="120.0" text="Date Occurred" />
+                      <TableColumn fx:id="colCategory" prefWidth="130.0" text="Category" />
+                      <TableColumn fx:id="colSeverity" prefWidth="110.0" text="Severity" />
+                      <TableColumn fx:id="colReporter" prefWidth="130.0" text="Reporter ID" />
+                      <TableColumn fx:id="colStatus" prefWidth="150.0" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="100.0" prefWidth="910.0" spacing="4.0">
+               <children>
+                  <Label text="Incident Details:">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblIncidentDetails" prefHeight="75.0" prefWidth="910.0" text="Select an incident to view details." wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="180.0" prefWidth="910.0" spacing="8.0">
+               <children>
+                  <Label text="Manager Review &amp; Assignment">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_LEFT" spacing="20.0">
+                     <children>
+                        <Label text="Action Decision:" />
+                        <RadioButton fx:id="rbAcknowledge" mnemonicParsing="false" text="Acknowledge" />
+                        <RadioButton fx:id="rbInvestigate" mnemonicParsing="false" text="Request Further Investigation (Notifies Officer)" />
+                        <RadioButton fx:id="rbEscalate" mnemonicParsing="false" text="Escalate" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Manager Comments:" />
+                        <TextField fx:id="txtComments" prefWidth="540.0" promptText="Enter detailed review comments (minimum 10 characters)" />
+                        <Button mnemonicParsing="false" onAction="#handleSaveReview" text="Save Review" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblMessage" text="Message label" wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.RequestReprocessingController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Request Reprocessing of Failed Batches">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="65.0" prefHeight="565.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="QC Rejected Batches">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleCheckEligibility" text="Check Eligibility">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblRejectedBatches" prefHeight="170.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colBatchId" prefWidth="120.0" text="Batch ID" />
+                      <TableColumn fx:id="colProduct" prefWidth="200.0" text="Product" />
+                      <TableColumn fx:id="colQuantity" prefWidth="120.0" text="Batch Qty" />
+                      <TableColumn fx:id="colReprocessCount" prefWidth="120.0" text="Reprocess Count" />
+                      <TableColumn fx:id="colRemarks" prefWidth="330.0" text="Rejection Remarks" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <Label fx:id="lblEligibilityStatus" prefHeight="45.0" prefWidth="910.0" text="Select a rejected batch and click 'Check Eligibility'." wrapText="true">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+
+            <VBox prefHeight="200.0" prefWidth="910.0" spacing="10.0">
+               <children>
+                  <Label text="Corrective Action Specification">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  
+                  <HBox alignment="CENTER_LEFT" spacing="20.0">
+                     <children>
+                        <Label text="Corrective Action:">
+                           <font>
+                              <Font name="Microsoft JhengHei UI Light" size="12.0" />
+                           </font></Label>
+                        <ComboBox fx:id="cmbAction" prefWidth="180.0">
+                           <effect>
+                              <DropShadow />
+                           </effect></ComboBox>
+                        <Label text="Priority:" />
+                        <RadioButton fx:id="rbNormal" mnemonicParsing="false" text="Normal" />
+                        <RadioButton fx:id="rbUrgent" mnemonicParsing="false" text="Urgent" />
+                     </children>
+                  </HBox>
+
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Instructions (min 10 chars):">
+                           <font>
+                              <Font name="Microsoft JhengHei UI Light" size="12.0" />
+                           </font></Label>
+                        <TextField fx:id="txtInstructions" prefWidth="550.0" promptText="e.g. Re-heat to 85C and filter through 100-mesh sieve" />
+                     </children>
+                  </HBox>
+
+                  <Button fx:id="btnSubmitRequest" mnemonicParsing="false" onAction="#handleSubmitRequest" prefHeight="35.0" prefWidth="280.0" text="Submit Reprocessing Request">
+                     <effect>
+                        <DropShadow />
+                     </effect></Button>
+
+                  <Label fx:id="lblMessage" text="Message label">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.plantmanager.ProductionPerformanceController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Production Performance vs Targets">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="65.0" prefHeight="45.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <Label text="Product:">
+               <font>
+                  <Font name="Microsoft JhengHei UI Light" size="12.0" />
+               </font></Label>
+            <ComboBox fx:id="cmbProduct" prefWidth="180.0" />
+            <Label text="Period:">
+               <font>
+                  <Font name="Microsoft JhengHei UI" size="12.0" />
+               </font></Label>
+            <RadioButton fx:id="rbDaily" mnemonicParsing="false" text="Daily">
+               <font>
+                  <Font name="Microsoft JhengHei UI" size="12.0" />
+               </font></RadioButton>
+            <RadioButton fx:id="rbWeekly" mnemonicParsing="false" text="Weekly" />
+            <Label text="Month:" />
+            <ComboBox fx:id="cmbMonth" prefWidth="140.0">
+               <effect>
+                  <DropShadow />
+               </effect></ComboBox>
+            <Button mnemonicParsing="false" onAction="#handleShowPerformance" text="Show Performance">
+               <effect>
+                  <DropShadow />
+               </effect></Button>
+            <CheckBox fx:id="chkUnderperformingOnly" mnemonicParsing="false" onAction="#handleFilterToggle" text="Underperforming only (&lt;100%)" />
+         </children>
+      </HBox>
+
+      <HBox layoutX="20.0" layoutY="120.0" prefHeight="510.0" prefWidth="910.0" spacing="15.0">
+         <children>
+            <VBox prefWidth="540.0" spacing="10.0">
+               <children>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label text="Performance Achievement Table">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <TableView fx:id="tblPerformance" prefHeight="190.0" prefWidth="540.0">
+                          <columns>
+                            <TableColumn fx:id="colPeriod" prefWidth="160.0" text="Period / Month" />
+                            <TableColumn fx:id="colTarget" prefWidth="85.0" text="Target" />
+                            <TableColumn fx:id="colActual" prefWidth="85.0" text="Actual" />
+                            <TableColumn fx:id="colDifference" prefWidth="85.0" text="Diff" />
+                            <TableColumn fx:id="colAchievement" prefWidth="110.0" text="Achievement %" />
+                          </columns>
+                        </TableView>
+                        <Button mnemonicParsing="false" onAction="#handleViewContributingBatches" text="View Contributing Batches">
+                           <effect>
+                              <DropShadow />
+                           </effect></Button>
+                     </children>
+                  </VBox>
+
+                  <VBox prefHeight="260.0" prefWidth="540.0" spacing="6.0">
+                     <children>
+                        <Label text="Contributing Batch List:">
+                           <font>
+                              <Font name="Microsoft JhengHei" size="12.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblContributingBatches" prefHeight="220.0" prefWidth="540.0" text="Click 'View Contributing Batches' to list batches contributing to this actual output." wrapText="true">
+                           <font>
+                              <Font name="Microsoft Sans Serif" size="12.0" />
+                           </font></Label>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <VBox prefWidth="355.0" spacing="10.0">
+               <children>
+                  <PieChart fx:id="chartAchieved" prefHeight="380.0" prefWidth="355.0" />
+                  <Label fx:id="lblSummary" prefHeight="100.0" prefWidth="355.0" text="Summary data here..." wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.effect.SepiaTone?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.ApproveBatchesController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Approve Production Batches">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="65.0" prefHeight="565.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Batches Awaiting Approval">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleReviewSummary" text="Review Quality Summary">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblTestedPass" prefHeight="180.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colBatchId" prefWidth="150.0" text="Batch ID" />
+                      <TableColumn fx:id="colProduct" prefWidth="250.0" text="Product" />
+                      <TableColumn fx:id="colQuantity" prefWidth="150.0" text="Batch Quantity" />
+                      <TableColumn fx:id="colSupervisor" prefWidth="150.0" text="Supervisor ID" />
+                      <TableColumn fx:id="colStatus" prefWidth="180.0" text="Status" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="110.0" prefWidth="910.0" spacing="4.0">
+               <children>
+                  <Label text="Compliance &amp; Quality Release Summary:">
+                     <font>
+                        <Font name="Microsoft JhengHei" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblQualitySummary" prefHeight="85.0" prefWidth="910.0" text="Select a passing batch and click 'Review Quality Summary'." wrapText="true">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+
+            <VBox prefHeight="180.0" prefWidth="910.0" spacing="10.0">
+               <children>
+                  <Label text="Release Authorization">
+                     <font>
+                        <Font name="Microsoft JhengHei Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  
+                  <CheckBox fx:id="chkConfirmCompliance" mnemonicParsing="false" onAction="#handleConfirmCheckbox" text="I confirm this batch meets all quality standards and release requirements." />
+
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Approval Remarks:" />
+                        <TextField fx:id="txtRemarks" prefWidth="540.0" promptText="Optional release remarks" />
+                        <Button fx:id="btnApproveBatch" mnemonicParsing="false" onAction="#handleApproveBatch" text="Approve Batch">
+                           <effect>
+                              <SepiaTone />
+                           </effect></Button>
+                     </children>
+                  </HBox>
+
+                  <Label fx:id="lblMessage" text="Message label">
+                     <font>
+                        <Font name="Microsoft Sans Serif" size="12.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

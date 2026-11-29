@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group47.foodplant.qualitycontrol.InspectIncomingController">
+   <children>
+      <HBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="10.0" prefHeight="45.0" prefWidth="910.0">
+         <children>
+            <Label text="Inspect Incoming Raw Materials">
+               <font>
+                  <Font name="Century" size="16.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleBackToDashboard" text="Back to Dashboard">
+                     <effect>
+                        <InnerShadow />
+                     </effect></Button>
+               </children>
+            </HBox>
+         </children>
+      </HBox>
+
+      <VBox layoutX="20.0" layoutY="65.0" prefHeight="565.0" prefWidth="910.0" spacing="12.0">
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Incoming Pending Shipments ">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#handleStartInspection" text="Start Inspection">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tblPendingLines" prefHeight="160.0" prefWidth="910.0">
+                    <columns>
+                      <TableColumn fx:id="colGrnNo" prefWidth="100.0" text="GRN No" />
+                      <TableColumn fx:id="colLineId" prefWidth="75.0" text="Line ID" />
+                      <TableColumn fx:id="colMaterial" prefWidth="170.0" text="Material" />
+                      <TableColumn fx:id="colSupplier" prefWidth="180.0" text="Supplier" />
+                      <TableColumn fx:id="colLotNo" prefWidth="120.0" text="Lot No" />
+                      <TableColumn fx:id="colQuantity" prefWidth="110.0" text="Quantity" />
+                      <TableColumn fx:id="colReceivedDate" prefWidth="135.0" text="Received Date" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <Label fx:id="lblSelectedDetails" prefHeight="50.0" prefWidth="910.0" text="Select a shipment line above and click 'Start Inspection'." wrapText="true">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+
+            <HBox prefHeight="230.0" prefWidth="910.0" spacing="15.0">
+               <children>
+                  <VBox prefWidth="430.0" spacing="8.0">
+                     <children>
+                        <Label text="Visual Inspection Checklist:">
+                           <font>
+                              <Font name="Microsoft JhengHei Bold" size="13.0" />
+                           </font>
+                        </Label>
+                        <CheckBox fx:id="chkPackagingIntact" mnemonicParsing="false" selected="true" text="Packaging intact and undamaged" />
+                        <CheckBox fx:id="chkLabelsCorrect" mnemonicParsing="false" selected="true" text="Labels and markings clearly legible" />
+                        <CheckBox fx:id="chkLotMatches" mnemonicParsing="false" selected="true" text="Lot number matches challan/invoice" />
+                        <CheckBox fx:id="chkWithinExpiry" mnemonicParsing="false" selected="true" text="Within expiry date (Mandatory)" />
+                        <CheckBox fx:id="chkNoContamination" mnemonicParsing="false" selected="true" text="No pest, insect, or foreign contamination signs" />
+                        <CheckBox fx:id="chkTempMaintained" mnemonicParsing="false" selected="true" text="Storage temperature maintained in transit" />
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="465.0" spacing="8.0">
+                     <children>
+                        <Label text="Disposition &amp; Decision:">
+                           <font>
+                              <Font name="Microsoft JhengHei" size="13.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                           <children>
+                              <RadioButton fx:id="rbPassToTesting" mnemonicParsing="false" text="Pass to Testing" />
+                              <RadioButton fx:id="rbHold" mnemonicParsing="false" text="Hold" />
+                              <RadioButton fx:id="rbReject" mnemonicParsing="false" text="Reject" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label text="Sample Size:" />
+                              <TextField fx:id="txtSampleSize" prefWidth="100.0" promptText="Units / kg" />
+                              <Label text="Reason (if Hold/Reject):" />
+                              <ComboBox fx:id="cmbReason" prefWidth="160.0">
+                                 <effect>
+                                    <DropShadow />
+                                 </effect></ComboBox>
+                           </children>
+                        </HBox>
+                        <VBox spacing="4.0">
+                           <children>
+                              <Label text="Remarks (min 10 chars if Reject):">
+                                 <font>
+                                    <Font name="Microsoft JhengHei" size="12.0" />
+                                 </font></Label>
+                              <TextField fx:id="txtRemarks" promptText="Enter inspection observations" />
+                           </children>
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#handleSubmitInspection" prefHeight="32.0" prefWidth="435.0" text="Submit Inspection">
+                           <effect>
+                              <DropShadow />
+                           </effect></Button>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Label fx:id="lblMessage" text="Message text">
+               <font>
+                  <Font name="Microsoft Sans Serif" size="12.0" />
+               </font></Label>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
